@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/*
+ * Stile «Terminale di lusso» (restyling 2.4, disegno scelto dall'utente il 15/11/2026).
+ * Nero e fasce blu notte, etichette ambra, oro per ciò che è attivo, avorio per titoli e numeri.
+ * Caratteri: Sora (titoli e nomi), Manrope (testi), IBM Plex Mono (numeri, etichette, menu, nastro, orologi).
+ * Angoli a 0 px (restano tondi solo avatar rotondi, bollini e pallini: `rounded-full`).
+ * Colori dei grafici: src/lib/chart-colors.ts (validati sul fondo dei riquadri #05080e).
+ */
+@theme {
+  --color-bg: #010306; /* pagina */
+  --color-panel: #05080e; /* riquadri */
+  --color-panel-2: #08121f; /* testata delle tabelle, celle, campi */
+  --color-band: #0b2250; /* fascia blu notte in testa ai riquadri */
+  --color-row: #141b27; /* righe delle tabelle */
+  --color-line: #222d3d; /* bordi */
+  --color-ink: #ece6d6; /* testo principale */
+  --color-ivory: #f3ead3; /* titoli e numeri */
+  --color-muted: #8d909a; /* testo secondario */
+  --color-gain: #33e07a; /* rialzo ▲ */
+  --color-loss: #ff4a3d; /* ribasso ▼ */
+  --color-gold: #d4af5a; /* oro: voce attiva */
+  --color-gold-bright: #f0cd78; /* oro chiaro: pulsante */
+  --color-silver: #c3ccd9; /* 2° posto */
+  --color-bronze: #c98450; /* 3° posto */
+  --color-cyan: #5aaeff; /* link e focus */
+  --color-amber: #ff9f1c; /* etichette */
+  --color-violet: #a283ff;
+  --color-tint-gain: #04140b; /* fondo «in gara» */
+  --color-tint-warn: #1c1203; /* fondo degli avvisi */
+  --color-tint-me: #171106; /* fondo della riga «tu» */
+
+  --font-display: var(--font-sora), ui-sans-serif, system-ui;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* angoli netti ovunque */
+  --radius: 0;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  --shadow-gold: none;
+  --shadow-panel: none;
+
+  --animate-ticker: ticker 60s linear infinite;
+  @keyframes ticker {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Riquadro: fondo scuro, bordo sottile, niente ombre */
+@utility panel {
+  @apply border border-line bg-panel;
+}
+/* Fascia blu notte in testa a un riquadro (titolo ambra in Plex Mono) */
+@utility band {
+  @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line bg-band px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-amber;
+}
+/* Parte destra della fascia (link «… →», bollini): testo normale, link oro */
+@utility band-extra {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs font-medium normal-case tracking-normal text-ink;
+  & a {
+    @apply text-gold hover:underline;
+  }
+}
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn border-gold-bright bg-gold-bright text-bg hover:border-ivory hover:bg-ivory;
+}
+@utility btn-gold {
+  @apply btn-primary;
+}
+@utility btn-buy {
+  @apply btn border-gain bg-gain text-bg hover:brightness-110;
+}
+@utility btn-ghost {
+  @apply btn border-line bg-panel text-ivory hover:border-gold hover:text-gold-bright;
+}
+@utility btn-danger {
+  @apply btn border-loss/60 bg-loss/10 text-loss hover:bg-loss/20;
+}
+@utility input {
+  @apply w-full border border-line bg-bg px-3 py-2.5 text-base text-ink outline-none transition placeholder:font-mono placeholder:text-sm placeholder:text-muted/80 focus:border-gold sm:text-sm;
+}
+/* Etichetta di un campo o di un dato: ambra, maiuscolo, Plex Mono */
+@utility label {
+  @apply mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-amber;
+}
+@utility headline {
+  @apply font-display font-semibold text-ivory;
+  letter-spacing: -0.02em;
+}
+/* Sopratitolo (es. il nome della stagione sopra il titolo della pagina) */
+@utility kicker {
+  @apply font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-amber;
+}
+/* Numeri: Plex Mono a larghezza fissa */
+@utility num {
+  @apply font-mono tabular-nums;
+}
+
+/*
+ * Tabella comune: <table className="data-table">. Testata scura in Plex Mono, righe sottili, riga «tu» con data-me.
+ * Con anche «table-cards» sul telefono (< 768 px) ogni riga diventa una scheda: le celle con data-label="…" mostrano l'etichetta.
+ * Una sola tabella nella pagina (niente doppioni per i collaudi).
+ */
+@layer components {
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .data-table thead th {
+    background: var(--color-panel-2);
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.55rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .data-table tbody td {
+    padding: 0.6rem 0.75rem;
+    border-top: 1px solid var(--color-row);
+    vertical-align: middle;
+  }
+  .data-table tbody tr[data-me] td {
+    background: var(--color-tint-me);
+  }
+  .data-table tbody tr[data-me] td:first-child {
+    box-shadow: inset 2px 0 0 var(--color-gold);
+  }
+  /* riga «chi lo possiede» sotto un titolo (composizione del Fondo del proprio clan): attaccata alla riga sopra */
+  .data-table tbody tr[data-owners] td {
+    border-top: 0;
+    padding-top: 0;
+    padding-bottom: 0.7rem;
+  }
+  .data-table tfoot td {
+    padding: 0.6rem 0.75rem;
+    border-top: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 767px) {
+    .table-cards thead {
+      display: none;
+    }
+    .table-cards,
+    .table-cards tbody {
+      display: block;
+    }
+    .table-cards tbody tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 0.75rem;
+      padding: 0.75rem;
+      border-top: 1px solid var(--color-line);
+    }
+    .table-cards tbody td {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      text-align: left !important;
+    }
+    .table-cards.cards-3 tbody tr {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .table-cards.cards-4 tbody tr {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .table-cards tbody td[data-wide] {
+      grid-column: 1 / -1;
+    }
+    /* etichetta sopra il valore: sempre su una riga (le etichette lunghe si accorciano con «…», i numeri restano allineati) */
+    .table-cards tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.15rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .table-cards tbody tr[data-me] {
+      background: var(--color-tint-me);
+      box-shadow: inset 2px 0 0 var(--color-gold);
+    }
+    .table-cards tbody tr[data-me] td,
+    .table-cards tbody tr[data-me] td:first-child {
+      background: transparent;
+      box-shadow: none; /* la barra d'oro è già sulla scheda intera: niente seconda barra sulla prima cella */
+    }
+    .table-cards tbody td:empty {
+      display: none;
+    }
+    .table-cards tbody tr[data-owners] {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /*
+     * «cards-rank»: classifiche con la posizione in una colonna stretta a sinistra (alta due righe),
+     * il nome sulla prima riga e tre numeri sulla seconda.
+     */
+    .table-cards.cards-rank tbody tr {
+      grid-template-columns: 1.75rem repeat(3, minmax(0, 1fr));
+    }
+    .table-cards.cards-rank tbody td[data-rank] {
+      grid-row: span 2;
+    }
+    .table-cards.cards-rank tbody td[data-wide] {
+      grid-column: 2 / -1;
+    }
+
+    /* «cards-roster»: nome e pulsante sulla prima riga, due stati sotto */
+    .table-cards.cards-roster tbody tr {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .table-cards.cards-roster tbody td[data-wide] {
+      grid-column: 1 / 3;
+    }
+    .table-cards.cards-roster tbody td[data-action] {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+
+    /*
+     * «area-cards»: schede con un posto fisso per ogni valore (righe con data-area-row, celle con data-area="lettera").
+     * In alto a sinistra logo e nome (t), a destra il numero principale (data-head="big": grande, senza etichetta)
+     * e sotto un secondo numero (data-head="inline": etichetta sulla stessa riga; data-head: etichetta sopra).
+     * Le righe senza data-area-row (liquidità, opzioni) restano schede normali.
+     *  - «stock-cards» (Portafoglio): valore e SSTD, poi Peso · 1D (· FXSTD), poi Acquisto · Prezzo;
+     *  - «fund-cards» (composizione dei Fondi): variazione e contributo, poi Peso iniziale · Peso oggi (· Giocatori), poi Investito · Valore.
+     */
+    .area-cards tbody tr[data-area-row] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.55rem 0.75rem;
+    }
+    .stock-cards tbody tr[data-area-row] {
+      grid-template-areas:
+        "t t t v v v"
+        "t t t s s s"
+        "w w w d d d"
+        "e e e p p p";
+    }
+    .stock-cards.cards-fx tbody tr[data-area-row] {
+      grid-template-areas:
+        "t t t v v v"
+        "t t t s s s"
+        "w w d d f f"
+        "e e e p p p";
+    }
+    .fund-cards tbody tr[data-area-row] {
+      grid-template-areas:
+        "t t t r r r"
+        "t t t c c c"
+        "w w w o o o"
+        "i i i v v v";
+    }
+    .fund-cards.cards-holders tbody tr[data-area-row] {
+      grid-template-areas:
+        "t t t r r r"
+        "t t t c c c"
+        "w w o o h h"
+        "i i i v v v";
+    }
+    .area-cards tbody tr[data-area-row] td[data-area="t"] { grid-area: t; align-self: center; }
+    .area-cards tbody tr[data-area-row] td[data-area="v"] { grid-area: v; }
+    .area-cards tbody tr[data-area-row] td[data-area="s"] { grid-area: s; }
+    .area-cards tbody tr[data-area-row] td[data-area="w"] { grid-area: w; }
+    .area-cards tbody tr[data-area-row] td[data-area="d"] { grid-area: d; }
+    .area-cards tbody tr[data-area-row] td[data-area="f"] { grid-area: f; }
+    .area-cards tbody tr[data-area-row] td[data-area="e"] { grid-area: e; }
+    .area-cards tbody tr[data-area-row] td[data-area="p"] { grid-area: p; }
+    .area-cards tbody tr[data-area-row] td[data-area="r"] { grid-area: r; }
+    .area-cards tbody tr[data-area-row] td[data-area="c"] { grid-area: c; }
+    .area-cards tbody tr[data-area-row] td[data-area="o"] { grid-area: o; }
+    .area-cards tbody tr[data-area-row] td[data-area="h"] { grid-area: h; }
+    .area-cards tbody tr[data-area-row] td[data-area="i"] { grid-area: i; }
+    .area-cards tbody tr[data-area-row] td[data-head] {
+      text-align: right !important;
+    }
+    .area-cards tbody tr[data-area-row] td[data-head="big"] {
+      align-self: end;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .area-cards tbody tr[data-area-row] td[data-head="big"]::before {
+      display: none;
+    }
+    .area-cards tbody tr[data-area-row] td[data-head="inline"]::before {
+      display: inline;
+      margin-right: 0.45rem;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 18 q6 -8 12 0 q4 -6 8 0 q-2 6 -10 6 q-8 0 -10 -6 Z" fill="#14121c"/><path d="M28 18 l-2 -4 l4 0 Z" fill="#14121c"/>
+<path d="M34 108 L10 50 L46 84 Z M94 108 L118 50 L82 84 Z" fill="#14121c" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 104 L16 58 L44 84 Z M94 104 L112 58 L84 84 Z" fill="#8b1a2b"/>
+<path d="M10 128 C12 106 34 95 64 95 C94 95 116 106 118 128 Z" fill="#1f2440" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#3a4266" stroke-width="1.4"><path d="M26 110 V128 M36 102 V128 M46 98 V128 M82 98 V128 M92 102 V128 M102 110 V128"/></g>
+<path d="M52 97 L64 116 L76 97 Z" fill="#fff" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 100 L60 106 L64 120 L68 106 L66 100 Z" fill="#b3122a" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M55 80 L55 98 Q64 104 73 98 L73 80 Z" fill="#b3bcaa" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 62 L32 48 L44 56 Z M87 62 L96 48 L84 56 Z" fill="#d7dccf" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="64" cy="60" rx="23" ry="26" fill="#d7dccf" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 58 C40 36 52 30 64 30 C76 30 88 36 87 58 C84 46 76 40 70 40 L64 50 L58 40 C52 40 44 46 41 58 Z" fill="#14121c" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 54 L60 58 M80 54 L68 58" stroke="#1a1726" stroke-width="3" stroke-linecap="round"/>
+<circle cx="55" cy="62" r="3.6" fill="#e02443" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><circle cx="73" cy="62" r="3.6" fill="#e02443" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+<path d="M55 59.5 V64.5 M73 59.5 V64.5" stroke="#1a1726" stroke-width="1.4"/>
+<path d="M52 76 Q64 86 76 76" fill="#5a1020" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 78 L58.5 84 L61 79 Z M67 79 L69.5 84 L72 78 Z" fill="#fff" stroke="#1a1726" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="rotate(10 98 108)">
+<rect x="82" y="88" width="32" height="38" rx="2" fill="#f6efdc" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="101" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="9" fill="#1f2440" text-anchor="middle">FIDO</text>
+<path d="M87 107 H109 M87 112 H109 M87 117 H100" stroke="#b9ad8a" stroke-width="1.6"/>
+<path d="M106 112 C106 112 101 118 101 121 A5 5 0 0 0 111 121 C111 118 106 112 106 112 Z" fill="#d1153a" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+</g>
+<path d="M78 116 q4 -6 8 -2 l2 -4 l2 6" fill="#d7dccf" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

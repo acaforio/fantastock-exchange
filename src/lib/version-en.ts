@@ -1,0 +1,102 @@
+// NOTE DI RILASCIO IN INGLESE (pagina /about): stessa versione → titolo e voci tradotti.
+// A ogni pubblicazione la voce nuova si scrive in tutte e due le lingue (qui e in version.ts).
+// Una versione senza traduzione si mostra in italiano.
+import type { Release } from "./version";
+
+export const RELEASES_EN: Record<string, Pick<Release, "title" | "items">> = {
+  "3.0": {
+    title: "FantaStock speaks English too",
+    items: [
+      "🌐 The site is ready in Italian and English: menus, pages, bell messages, news, Guide, season rules and release notes. The Master switches languages on from Master → Settings; from then on everyone picks theirs with the globe at the top or in their Profile.",
+      "In English numbers, dates and amounts are written the English way ($3,020 · +5.74% · Mon 16 Nov); times are always Italy time. Nicknames, season and clan names, mottos and Radio messages stay as they were written.",
+      "Messages and news are read in the language of whoever opens them (those that arrived before this version stay in Italian).",
+      "🔒 Security update of the site's engine (Next.js 16.4.6), no change in the game.",
+    ],
+  },
+  "2.5": {
+    title: "Arena: the players' race in detail",
+    items: [
+      "🏟️ Standings → Players: under the season ranking you'll find the round's race (round return, last day and value of each player), the returns round by round and the chart of the portfolios day by day, all from 0% at the start of the season, updated with the provisional prices and in the evening with the official results.",
+      "👥 In the breakdown of your clan's Fund, under each stock, you see who holds it: their share of the weight in the Fund and their share of the stock. In rival clans' Funds the names stay secret.",
+    ],
+  },
+  "2.4.1": {
+    title: "Easier to read on the phone",
+    items: [
+      "📱 Portfolio on the phone: each stock is a tidy card, with value and SSTD next to the name and then weight, 1D, exchange rate, purchase and price. No more numbers wrapping, even with very high prices; the meaning of ⏸ is explained once under the table.",
+      "🏟️ Take Profit Arena: the Funds panel highlights your clan («★ Your clan»), the return in large type and value and 1D aligned; the players' ranking has return, gap and contribution on one line.",
+      "📋 On the clan page the Fund breakdown has all the information of the Season Fund: weights at purchase and today, invested, value, change and contribution of each stock.",
+      "👥 The roster table in the Portfolio shows the deadline and, just once, what happens to whoever doesn't rebalance; in the race chart the clan names are no longer cut off.",
+    ],
+  },
+  "2.4": {
+    title: "New «Luxury Terminal» look",
+    items: [
+      "🖥️ The whole site has a new look, trading-terminal style: black background, midnight-blue bands, amber labels, numbers in terminal type and ▲▼ arrows next to every rise and fall. The rules of the game don't change.",
+      "📊 On the Dashboard you'll find your position and your portfolio right at the top; then seasons and cards, the board, the standings and the news.",
+      "📱 On the phone the menu is an always-visible grid and tables become cards you can read without scrolling sideways.",
+      "⏸ In the live snapshot, stocks whose exchange hasn't opened yet today (e.g. Wall Street before 15:30) or is closed for a holiday show 1D, SSTD and FXSTD greyed out with ⏸: they're valid again with the first snapshot after the open.",
+      "📈 Fixed the race chart (the clans' one too): all lines start from 0% on the purchase day and the chart is there from the first day.",
+    ],
+  },
+  "2.3": {
+    title: "Organizers and individual ranking in the Arena",
+    items: [
+      "✏️ A season's rules (dates, length and all settings) can be changed until the 1st portfolio deadline: everyone gets a message. If your portfolio no longer meets the new rules, the message asks you to redo it.",
+      "⭐ «Privilege» status: the Master can give it to a player, who can then open their own seasons (Take Profit Arena too) from the Organize page, while still playing. Your status (Ordinary or Privilege) is in your Profile.",
+      "🛡️ Clans are born straight away, without waiting for the Master's approval; the Leader can change name, motto and crest whenever they like.",
+      "🏟️ Take Profit Arena: as well as the winning clan, the individual ranking of all players with their clan (performance only, also during the race with the provisional prices). Only the first wins, the Arena Champion, who goes into the Hall of Fame.",
+    ],
+  },
+  "2.2": {
+    title: "The exchange clock",
+    items: [
+      "🕰️ Exchange clock in the Portfolio (seasons with «No-Edge Pricing»): for each exchange the ticker suffix (e.g. .T = Tokyo), until when you can change its stocks in Italy time and the countdown. You see it from the very first portfolio, before choosing.",
+      "In search, stocks from an exchange that has already closed have the padlock; if you're about to lose some changes «Save before…» appears, and «Restore» puts back the stocks of a closed exchange.",
+      "On the Dashboard, under the deadline timer, the smaller timers of the main exchanges (Tokyo, Europe, Wall Street…).",
+      "With «No-Edge Pricing», from round 2 rebalancing opens the evening before, at the Wall Street close: so even with a single day there's time for stocks in Sydney, Tokyo and the other Asian exchanges.",
+    ],
+  },
+  "2.1": {
+    title: "The Clan Radio",
+    items: [
+      "📻 Clan Radio: the clan's private chat for each Arena. It switches on when the Arena starts, all clan members write in it and at the end of the Arena it stays there to reread.",
+      "New messages are counted in the menu («Clan (2)»); in the Arena Portfolio you read the latest messages and reply on the fly; the Leader can pin one at the top.",
+      "Arena Portfolio: if you're not on the roster, it tells you what's missing (joining a clan, the Leader's sign-up, the roster) and where to go.",
+    ],
+  },
+  "2.0.1": {
+    title: "Clans always open",
+    items: [
+      "You can always create or join a clan, even with an Arena already open: before, the «Create a clan» button disappeared.",
+      "Whoever is on an Arena's roster stays in the clan until it ends; the Master finds on the Clans page where clans are created.",
+    ],
+  },
+  "2.0": {
+    title: "Several seasons at once and the Take Profit Arena",
+    items: [
+      "The Master can open several seasons at once: choose which ones to join with «Join» and switch between them with the tabs at the top of the pages.",
+      "Take Profit Arena: you play in clans, the best Clan Fund wins, with the Top 3 Contributors in the Hall of Fame.",
+      "Messages: the bell with deadline reminders, cards won, attacks taken and clan news.",
+      "Hall of Fame → Players: each player's career stats.",
+      "General Guide for everyone and each season's rules with its numbers; About page with the release notes.",
+      "Fix: a foreign exchange closed for a holiday (like Tokyo on 3/11) no longer delays the end of the round.",
+    ],
+  },
+  "1.11": {
+    title: "Cash and currency effect",
+    items: ["New rules the Master can choose: interest-bearing cash and currency effect in euros or dollars.", "Guide reorganized, with an explained example for every card."],
+  },
+  "1.10": { title: "Live season standings", items: ["Provisional season standings during the day, contribution in % in the Log, «The Ladder» avatars."] },
+  "1.9": { title: "No-Edge Pricing", items: ["Each stock is bought at its own exchange's close (a rule the Master can choose)."] },
+  "1.8": { title: "Option cards", items: ["Airbag and Hitchhike: real options on the portfolio, with the premium worked out with Black & Scholes."] },
+  "1.7": { title: "Free race charts", items: ["Choose who to see in the chart; the diamond becomes the Fund's icon."] },
+  "1.6.1": { title: "Security update", items: ["Site engine updated, no change in the game."] },
+  "1.6": { title: "1D and SSTD columns, Rebalancing log", items: ["Day and round change for each stock; what you changed in each round and what it earned you."] },
+  "1.5": { title: "Season Fund", items: ["The Fund of all of us together; benchmarks with indices and ETFs."] },
+  "1.4": { title: "Spike cards", items: ["Lucky Shot and Robin Hood; at most 2 cards used per round."] },
+  "1.3": { title: "Benchmarks and Master as organizer", items: ["Comparison with Warren Buffett and the other greats from the 13F form; minimum market cap."] },
+  "1.2": { title: "Cards revised", items: ["One timing rule for all cards, live snapshots every 15 minutes."] },
+  "1.1": { title: "More reliable prices", items: ["Late Yahoo prices handled, faster pages, automatic alarm."] },
+  "1.0": { title: "FantaStock is online", items: ["Portfolios, evening engine, standings, prizes, cards and Guide."] },
+};

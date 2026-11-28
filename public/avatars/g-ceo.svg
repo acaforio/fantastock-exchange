@@ -1,0 +1,33 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+<path d="M100 30 Q94 22 100 14 Q106 6 100 0" stroke="#cfd6de" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M2 128 C2 100 30 88 64 88 C98 88 126 100 126 128 Z" fill="#2b2a3a" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#45445a" stroke-width="1.4"><path d="M14 112 V128 M24 104 V128 M104 104 V128 M114 112 V128"/></g>
+<path d="M38 94 C40 110 44 122 46 128 H82 C84 122 88 110 90 94 Q64 104 38 94 Z" fill="#7a5c3a" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 96 L64 116 L80 96 Q64 102 48 96 Z" fill="#fbfaf5" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 98 L64 102 L72 98 L72 106 L64 102 L56 106 Z" fill="#b3122a" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="64" cy="112" r="1.8" fill="#f0c64a"/><circle cx="64" cy="120" r="1.8" fill="#f0c64a"/>
+<path d="M46 114 Q56 124 64 120" stroke="#f0c64a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<circle cx="45" cy="113" r="3.4" fill="#f0c64a" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4"/>
+<ellipse cx="38" cy="58" rx="6" ry="8" fill="#eba985" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="90" cy="58" rx="6" ry="8" fill="#eba985" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 54 C34 78 46 98 64 98 C82 98 94 78 92 54 C92 30 80 22 64 22 C48 22 36 30 36 54 Z" fill="#f2b896" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 90 Q64 100 80 90" stroke="#d9906c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M52 30 Q58 26 64 27" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".75"/>
+<path d="M36 44 C30 50 32 64 38 74 C42 70 42 60 44 54 C42 50 40 46 36 44 Z M92 44 C98 50 96 64 90 74 C86 70 86 60 84 54 C86 50 88 46 92 44 Z" fill="#eeeae2" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="47" cy="72" r="6" fill="#e86f6f" opacity=".55"/><circle cx="81" cy="72" r="6" fill="#e86f6f" opacity=".55"/>
+<path d="M46 48 Q53 43 60 47 M68 47 Q75 43 82 48" stroke="#eeeae2" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M51 57 Q55 54 59 57 M69 57 Q73 54 77 57" stroke="#1a1726" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M48 60 h12 v6 a6 3.5 0 0 1 -12 0 Z M68 60 h12 v6 a6 3.5 0 0 1 -12 0 Z" fill="#cfe6f5" fill-opacity=".55" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>
+<path d="M60 62 H68" stroke="#1a1726" stroke-width="1.8"/>
+<path d="M64 62 C58 64 58 74 64 74 C70 74 70 64 64 62 Z" fill="#e89a7c" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+<path d="M64 77 C56 74 46 76 42 84 C48 80 56 82 64 82 C72 82 80 80 86 84 C82 76 72 74 64 77 Z" fill="#eeeae2" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 88 Q64 90 70 88" stroke="#1a1726" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M70 86 L98 34" stroke="#1a1726" stroke-width="8" stroke-linecap="round" opacity="0"/>
+<g transform="rotate(-24 84 86)"><rect x="70" y="82" width="26" height="7" rx="3" fill="#6b4226" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/><rect x="74" y="82" width="4" height="7" fill="#b3122a"/><circle cx="96" cy="85.5" r="2.6" fill="#ff8a3d"/></g>
+<g transform="translate(-7 0)">
+<path d="M96 106 Q92 100 98 98 L112 98 Q118 100 114 106 Z" fill="#b08a4f" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 106 C84 112 86 128 105 128 C124 128 126 112 112 106 Z" fill="#c9a46a" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94 103 H116" stroke="#c0303b" stroke-width="3" stroke-linecap="round"/>
+<text x="105" y="122" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#14462a" text-anchor="middle">BONUS</text>
+<circle cx="90" cy="124" r="4.2" fill="#f0c64a" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4"/>
+</g>
+</svg>

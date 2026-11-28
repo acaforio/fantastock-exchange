@@ -1,0 +1,92 @@
+FantaStock
+Copyright (C) 2026 Alessandro Caforio
+Created and developed by Alessandro Caforio
+("Ideato e Sviluppato da Alessandro Caforio")
+
+Author:   Alessandro Caforio
+Email:    alessandro.caforio@gmail.com
+LinkedIn: https://www.linkedin.com/in/alessandrocaforio
+Live:     https://fantastock-ivory.vercel.app
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 of the License (see the LICENSE file), with the
+additional terms below.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+
+ADDITIONAL TERMS (GNU AGPL v3, section 7)
+-----------------------------------------
+
+The following additional terms apply to this program and to every copy,
+modified version or work based on it, as permitted by section 7 of the
+GNU Affero General Public License version 3.
+
+1. Author attribution (section 7(b)).
+   You must preserve the author attribution "Ideato e Sviluppato da Alessandro
+   Caforio" (in Italian) and its English form "Created and developed by
+   Alessandro Caforio":
+   a) in the footer of every page of the user interface, where it appears in
+      this program (key "signature" in src/i18n/messages/*.json, shown by
+      src/components/SiteFooter.tsx), in a form at least as visible as in
+      this program, in every language the interface offers;
+   b) on the "About" page (src/app/about/page.tsx), together with the link to
+      the author's LinkedIn profile;
+   c) in this NOTICE file and in the "Author" section of the README file,
+      which must be kept in every copy of the source code.
+   If you translate the interface into another language, the attribution
+   must appear in that language too, always with the name
+   "Alessandro Caforio".
+
+2. Origin of modified versions (section 7(c)).
+   Modified versions must be clearly marked as such and must not be presented
+   as the original FantaStock by Alessandro Caforio. You may add your own name
+   for your changes (for example "Modified by ..."), next to - never instead
+   of - the author attribution above.
+
+All other rights and obligations are those of the GNU Affero General Public
+License version 3. In particular, if you run a modified version of this program
+on a server and let users interact with it over a network, you must offer
+those users the complete corresponding source code of your version
+(section 13).
+
+
+THIRD-PARTY MATERIALS
+---------------------
+
+- Fluent Emoji, Copyright (c) Microsoft Corporation, MIT License
+  https://github.com/microsoft/fluentui-emoji
+  Used for avatars (public/avatars), card icons (public/cards), guide icons
+  (public/guide), the Fund diamond (public/fondo) and clan crest figures
+  (public/clan). License texts: public/avatars/LICENSE.txt,
+  public/fondo/LICENSE.txt, public/clan/LICENSE.txt.
+
+- flag-icons, Copyright (c) 2013 Panayiotis Lipiridis, MIT License
+  https://github.com/lipis/flag-icons
+  Used for the national flags in the clan crests (public/clan).
+
+- The "Hierarchy" avatars (public/avatars/g-*.svg), the clan crest shapes and
+  the language flags (public/flags) are original drawings made for FantaStock.
+  Football-style crests are only inspired by traditional team colours and do
+  not reproduce any official logo or trademark.
+
+- Fonts Sora, Manrope and IBM Plex Mono (SIL Open Font License 1.1) are
+  loaded from Google Fonts at build time through next/font; they are not
+  included in this repository.
+
+- Exchange calendars in src/data/exchange-calendars.json were generated with
+  the open-source library exchange_calendars (Apache License 2.0)
+  https://github.com/gerrymanoim/exchange_calendars
+
+- Market data is read at run time from Yahoo Finance through the open-source
+  library yahoo-finance2 (MIT). Yahoo Finance data is not an official feed and
+  is subject to Yahoo's own terms. Company logos are loaded at run time from
+  Financial Modeling Prep; 13F holdings from the U.S. SEC (EDGAR) and
+  CUSIP-to-ticker mapping from OpenFIGI. None of this data is included in this
+  repository.
+
+All npm dependencies keep their own licenses (see package.json and
+package-lock.json).

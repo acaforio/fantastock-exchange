@@ -1,0 +1,1 @@
+ALTER TABLE "seasons" ADD COLUMN "min_market_cap" double precision DEFAULT 0 NOT NULL;

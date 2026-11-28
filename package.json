@@ -1,0 +1,63 @@
+{
+  "name": "fantastock",
+  "version": "0.1.0",
+  "description": "FantaStock — a free fantasy stock-market game for groups of friends.",
+  "author": {
+    "name": "Alessandro Caforio",
+    "url": "https://www.linkedin.com/in/alessandrocaforio"
+  },
+  "license": "AGPL-3.0-only",
+  "homepage": "https://fantastock-ivory.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acaforio/fantastock-exchange.git"
+  },
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "job": "tsx scripts/daily-job.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "@vercel/functions": "^3.10.1",
+    "bcryptjs": "^3.0.3",
+    "canvas-confetti": "^1.9.4",
+    "drizzle-orm": "^0.45.4",
+    "jose": "^6.2.12",
+    "motion": "^14.1.0",
+    "next": "16.4.6",
+    "pg": "^8.23.1",
+    "postgres": "^3.4.9",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "recharts": "^3.10.1",
+    "server-only": "^0.0.1",
+    "use-intl": "4.14.9",
+    "yahoo-finance2": "^4.0.3",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^18.0.7",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright": "^1.64.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.0.3"
+  },
+  "type": "module"
+}

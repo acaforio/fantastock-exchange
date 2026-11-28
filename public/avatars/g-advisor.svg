@@ -1,0 +1,21 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+<g transform="rotate(-14 26 30)">
+<path d="M12 12 H40 V48 L36 45 L32 48 L28 45 L24 48 L20 45 L16 48 L12 45 Z" fill="#fff" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="26" y="24" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="8" fill="#1f2440" text-anchor="middle">FEE</text>
+<path d="M17 31 H35 M17 37 H31" stroke="#b9ad8a" stroke-width="1.6"/>
+<text x="26" y="44" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="7" fill="#c23a3a" text-anchor="middle">€€€</text>
+</g>
+<path d="M8 60 q4 -4 8 0 M110 30 q4 -4 8 0" stroke="#cfd6de" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M30 70 C30 30 98 30 98 70 L102 118 Q96 112 90 120 Q84 112 78 122 Q72 112 64 122 Q56 112 50 122 Q44 112 38 120 Q32 112 26 118 Z" fill="#eef1fa" fill-opacity=".93" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 64 C40 44 52 38 60 38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M52 84 L64 92 L76 84 L72 90 L64 96 L56 90 Z" fill="#fff" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>
+<path d="M62 92 L58 98 L64 116 L70 98 L66 92 Z" fill="#c0303b" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="53" cy="62" rx="5" ry="7" fill="#1a1726"/><ellipse cx="75" cy="62" rx="5" ry="7" fill="#1a1726"/>
+<circle cx="54.5" cy="59.5" r="1.8" fill="#fff"/><circle cx="76.5" cy="59.5" r="1.8" fill="#fff"/>
+<path d="M46 50 Q52 46 58 49 M70 47 Q76 44 82 48" stroke="#1a1726" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M56 76 Q64 81 74 74" stroke="#1a1726" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M96 84 C104 86 108 92 106 98" stroke="#1a1726" stroke-width="2.4" fill="#eef1fa"/>
+<rect x="92" y="98" width="30" height="22" rx="3" fill="#7a4a2a" stroke="#1a1726" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M101 98 V93 H113 V98" fill="none" stroke="#1a1726" stroke-width="2.6"/>
+<path d="M92 107 H122" stroke="#5a3418" stroke-width="2"/><rect x="104" y="104" width="6" height="6" rx="1" fill="#f0c64a" stroke="#1a1726" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2"/>
+</svg>
