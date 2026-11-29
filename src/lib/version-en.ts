@@ -4,6 +4,15 @@
 import type { Release } from "./version";
 
 export const RELEASES_EN: Record<string, Pick<Release, "title" | "items">> = {
+  "3.1": {
+    title: "Forgot your password? Sort it out yourself",
+    items: [
+      "🔐 Security question: new players choose a question and its answer. If you forget your password, press «Forgot your password?» on the sign-in page, answer it and choose a new one yourself, no email and no waiting for the Master (who still gets a notice). Capitals, accents and spaces in the answer don't matter.",
+      "Already signed up? Add your security question from your Profile (you'll need your current password): until you have one, for a forgotten password you have to ask the Master.",
+      "For safety the answer is stored encrypted (nobody can read it, not even the Master), after 5 wrong answers recovery stops for an hour and, if your password is changed this way, you'll find it written in your bell.",
+      "🌐 With languages on, visitors who haven't signed in yet see the sign-in page, sign-up, Guide and About in English; with the globe they can switch to Italian. Players who already signed up keep seeing their own language.",
+    ],
+  },
   "3.0": {
     title: "FantaStock speaks English too",
     items: [

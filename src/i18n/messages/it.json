@@ -12,7 +12,7 @@
     "tab": "Impostazioni",
     "title": "Lingue del sito",
     "defaultLabel": "Lingua predefinita del sito",
-    "defaultHelp": "La vedono i giocatori che non hanno scelto una lingua nel Profilo e chi non è entrato, se il suo browser non usa una delle lingue disponibili.",
+    "defaultHelp": "La vedono i giocatori che non hanno scelto una lingua nel Profilo. Chi non è entrato (accesso, registrazione, Guida) vede l'inglese, salvo che scelga un'altra lingua con l'icona 🌐; chi si iscrive tiene la lingua in cui si è registrato.",
     "enabledLabel": "Lingue accese per tutti",
     "enabledHelp": "Spente: tutti vedono il sito in italiano e l'icona 🌐 la vedi solo tu, per provare. Accese: compaiono l'icona 🌐 in alto e il riquadro «Lingua» nel Profilo.",
     "stateOn": "Oggi: accese",
@@ -61,7 +61,7 @@
     "loginPending": "Apertura...",
     "newPlayer": "Nuovo giocatore?",
     "openAccount": "Apri il tuo conto",
-    "forgotPassword": "Password dimenticata? Chiedi al Master di resettarla.",
+    "forgotPassword": "Password dimenticata?",
     "registerKicker": "Nuovo conto",
     "registerTitle": "Crea il tuo giocatore",
     "nicknamePlaceholder": "es. Gordon_Gekko",
@@ -93,8 +93,34 @@
       "locked": "Troppi tentativi sbagliati: accesso sospeso per {minutes, plural, one {# minuto} other {# minuti}}. Riprova più tardi o chiedi al Master di reimpostare la password.",
       "wrongCredentials": "Nickname o password errati",
       "blocked": "Account bloccato: contatta il Master",
-      "wrongCurrentPassword": "La password attuale (o temporanea) non è corretta"
-    }
+      "wrongCurrentPassword": "La password attuale (o temporanea) non è corretta",
+      "missingNickname": "Scrivi il tuo nickname",
+      "noQuestion": "Questo account non ha una domanda segreta: chiedi al Master di resettare la password.",
+      "recoveryLocked": "Troppe risposte sbagliate: il recupero della password è sospeso per {minutes, plural, one {# minuto} other {# minuti}}. Riprova più tardi o chiedi al Master.",
+      "wrongAnswer": "La risposta non è giusta",
+      "questionMin": "La domanda segreta deve avere almeno 8 caratteri",
+      "questionMax": "La domanda segreta può avere al massimo 120 caratteri",
+      "answerMin": "La risposta segreta deve avere almeno 3 caratteri",
+      "answerMax": "La risposta segreta può avere al massimo 80 caratteri",
+      "answerIsPassword": "La risposta segreta non può essere uguale alla password"
+    },
+    "secretQuestion": "Domanda segreta",
+    "secretQuestionPlaceholder": "es. Come si chiamava il mio primo maestro di musica?",
+    "secretAnswer": "Risposta segreta",
+    "secretHelp": "Serve se dimentichi la password: rispondendo ne sceglierai una nuova da solo. Scegli una domanda la cui risposta conosci solo tu (evita il nome del cane, se gli amici lo sanno). Maiuscole, accenti e spazi non contano.",
+    "recoveryKicker": "Password dimenticata",
+    "recoveryTitle": "Riprendi il tuo conto",
+    "recoveryIntro": "Scrivi il tuo nickname: ti faremo la domanda segreta che hai scelto alla registrazione.",
+    "recoveryNext": "Avanti",
+    "recoveryChecking": "Controllo...",
+    "recoveryQuestionLabel": "La tua domanda segreta",
+    "recoveryAnswer": "Risposta",
+    "recoveryAnswerHelp": "Maiuscole, accenti e spazi non contano.",
+    "recoverySubmit": "Salva la nuova password ed entra",
+    "recoveryPending": "Salvataggio...",
+    "recoveryOther": "Non sei tu? Cambia nickname",
+    "recoveryNoQuestion": "Il tuo account non ha la domanda segreta (account creati prima della versione 3.1)? Chiedi al Master di resettare la password, poi aggiungi la domanda dal Profilo.",
+    "backToLogin": "← Torna all'accesso"
   },
   "notFound": {
     "kicker": "Errore 404",
@@ -1877,7 +1903,11 @@
     "changeAvatar": "Cambia personaggio",
     "changeAvatarIntro": "Scegli dal catalogo e salva.",
     "uploadTitle": "Oppure carica una tua immagine",
-    "uploadIntro": "JPG, PNG o WEBP. Verrà ritagliata al centro in un quadrato. Usa solo immagini che hai il diritto di usare: il Master può rimuoverle."
+    "uploadIntro": "JPG, PNG o WEBP. Verrà ritagliata al centro in un quadrato. Usa solo immagini che hai il diritto di usare: il Master può rimuoverle.",
+    "secretTitle": "Domanda segreta",
+    "secretIntro": "Se dimentichi la password, dalla pagina di accesso («Password dimenticata?») rispondi a questa domanda e ne scegli una nuova da solo.",
+    "secretCurrent": "La tua domanda: «{question}»",
+    "secretMissing": "Non hai ancora una domanda segreta: se dimentichi la password dovrai chiedere al Master. Creala ora, ci vuole un minuto."
   },
   "profileForm": {
     "saving": "Salvataggio...",
@@ -1888,7 +1918,14 @@
     "chooseImage": "📁 Scegli immagine",
     "preview": "Anteprima",
     "uploading": "Caricamento...",
-    "useImage": "Usa questa immagine"
+    "useImage": "Usa questa immagine",
+    "secretQuestion": "Domanda segreta",
+    "secretAnswer": "Risposta segreta",
+    "secretPlaceholder": "es. Come si chiamava il mio primo maestro di musica?",
+    "secretHelp": "Scegli una domanda la cui risposta conosci solo tu. Maiuscole, accenti e spazi non contano.",
+    "currentPassword": "Password attuale",
+    "secretCreate": "Crea la domanda segreta",
+    "secretChange": "Cambia la domanda segreta"
   },
   "profileActions": {
     "pickCharacter": "Scegli un personaggio dal catalogo",
@@ -1896,7 +1933,9 @@
     "badFormat": "Formato immagine non valido (usa JPG, PNG o WEBP)",
     "tooBig": "Immagine troppo grande",
     "notImage": "Il file non sembra un'immagine valida",
-    "uploaded": "Immagine caricata!"
+    "uploaded": "Immagine caricata!",
+    "secretSaved": "Domanda segreta salvata!",
+    "wrongPassword": "La password attuale non è corretta"
   },
   "organize": {
     "title": "Organizza le tue stagioni",
@@ -2233,7 +2272,10 @@
     "blockConfirm": "Bloccare {nick}? Non potrà più entrare.",
     "delete": "Elimina",
     "deleteConfirm": "Eliminare definitivamente {nick} con tutti i suoi portafogli?",
-    "tempFor": "Password temporanea per <b>{nick}</b>:"
+    "tempFor": "Password temporanea per <b>{nick}</b>:",
+    "secretYes": "🔐 domanda segreta",
+    "secretNo": "senza domanda segreta",
+    "secretIntro": "Chi ha la <b>domanda segreta</b> (🔐) può reimpostare la password da solo dalla pagina di accesso: riceverai un messaggio. Gli altri devono chiederti il reset."
   },
   "masterCalendar": {
     "holidays": "Prossime festività NYSE",
@@ -2729,6 +2771,14 @@
     "robinHood": {
       "title": "«{season}»: hai una Robin Hood da {pct}",
       "body": "Si gioca solo nel 1° giorno della sessione {n}, su una tua azione."
+    },
+    "passwordRecovered": {
+      "title": "{nick} ha reimpostato la password con la domanda segreta",
+      "body": "Non devi fare nulla. Se il giocatore ti scrive che non è stato lui, resetta la sua password da Master → Giocatori."
+    },
+    "passwordChangedSelf": {
+      "title": "La tua password è stata cambiata con la domanda segreta",
+      "body": "Se non sei stato tu, avvisa subito il Master: resetterà la password e potrai scegliere una nuova domanda segreta dal Profilo."
     }
   },
   "news": {

@@ -12,7 +12,7 @@
     "tab": "Settings",
     "title": "Site languages",
     "defaultLabel": "Default site language",
-    "defaultHelp": "Shown to players who haven't picked a language in their Profile, and to visitors whose browser doesn't use one of the available languages.",
+    "defaultHelp": "Shown to players who haven't picked a language in their Profile. Visitors who aren't signed in (sign-in, sign-up, Guide) see English unless they pick another language with the 🌐 icon; new players keep the language they signed up in.",
     "enabledLabel": "Languages on for everyone",
     "enabledHelp": "Off: everyone sees the site in Italian and only you see the 🌐 icon, to try it out. On: the 🌐 icon appears at the top and the «Language» box appears in the Profile.",
     "stateOn": "Now: on",
@@ -61,7 +61,7 @@
     "loginPending": "Opening...",
     "newPlayer": "New player?",
     "openAccount": "Open your account",
-    "forgotPassword": "Forgot your password? Ask the Master to reset it.",
+    "forgotPassword": "Forgot your password?",
     "registerKicker": "New account",
     "registerTitle": "Create your player",
     "nicknamePlaceholder": "e.g. Gordon_Gekko",
@@ -93,8 +93,34 @@
       "locked": "Too many wrong attempts: access suspended for {minutes, plural, one {# minute} other {# minutes}}. Try again later or ask the Master to reset your password.",
       "wrongCredentials": "Wrong nickname or password",
       "blocked": "Account blocked: contact the Master",
-      "wrongCurrentPassword": "The current (or temporary) password is not correct"
-    }
+      "wrongCurrentPassword": "The current (or temporary) password is not correct",
+      "missingNickname": "Enter your nickname",
+      "noQuestion": "This account has no security question: ask the Master to reset your password.",
+      "recoveryLocked": "Too many wrong answers: password recovery is paused for {minutes, plural, one {# minute} other {# minutes}}. Try again later or ask the Master.",
+      "wrongAnswer": "That answer isn't right",
+      "questionMin": "The security question must be at least 8 characters",
+      "questionMax": "The security question can be at most 120 characters",
+      "answerMin": "The secret answer must be at least 3 characters",
+      "answerMax": "The secret answer can be at most 80 characters",
+      "answerIsPassword": "The secret answer can't be the same as your password"
+    },
+    "secretQuestion": "Security question",
+    "secretQuestionPlaceholder": "e.g. What was my first music teacher's name?",
+    "secretAnswer": "Secret answer",
+    "secretHelp": "You'll need it if you forget your password: answer it and you'll choose a new one yourself. Pick a question only you know the answer to (skip your dog's name if your friends know it). Capitals, accents and spaces don't matter.",
+    "recoveryKicker": "Forgotten password",
+    "recoveryTitle": "Get your account back",
+    "recoveryIntro": "Enter your nickname: we'll ask you the security question you chose when you signed up.",
+    "recoveryNext": "Next",
+    "recoveryChecking": "Checking...",
+    "recoveryQuestionLabel": "Your security question",
+    "recoveryAnswer": "Answer",
+    "recoveryAnswerHelp": "Capitals, accents and spaces don't matter.",
+    "recoverySubmit": "Save the new password and sign in",
+    "recoveryPending": "Saving...",
+    "recoveryOther": "Not you? Change nickname",
+    "recoveryNoQuestion": "Your account has no security question (accounts created before version 3.1)? Ask the Master to reset your password, then add the question from your Profile.",
+    "backToLogin": "← Back to sign in"
   },
   "notFound": {
     "kicker": "Error 404",
@@ -1877,7 +1903,11 @@
     "changeAvatar": "Change character",
     "changeAvatarIntro": "Pick from the catalogue and save.",
     "uploadTitle": "Or upload your own image",
-    "uploadIntro": "JPG, PNG or WEBP. It will be cropped to a square from the centre. Only use images you have the right to use: the Master can remove them."
+    "uploadIntro": "JPG, PNG or WEBP. It will be cropped to a square from the centre. Only use images you have the right to use: the Master can remove them.",
+    "secretTitle": "Security question",
+    "secretIntro": "If you forget your password, answer this question from the sign-in page («Forgot your password?») and choose a new one yourself.",
+    "secretCurrent": "Your question: «{question}»",
+    "secretMissing": "You don't have a security question yet: if you forget your password you'll have to ask the Master. Create one now, it takes a minute."
   },
   "profileForm": {
     "saving": "Saving...",
@@ -1888,7 +1918,14 @@
     "chooseImage": "📁 Choose image",
     "preview": "Preview",
     "uploading": "Uploading...",
-    "useImage": "Use this image"
+    "useImage": "Use this image",
+    "secretQuestion": "Security question",
+    "secretAnswer": "Secret answer",
+    "secretPlaceholder": "e.g. What was my first music teacher's name?",
+    "secretHelp": "Pick a question only you know the answer to. Capitals, accents and spaces don't matter.",
+    "currentPassword": "Current password",
+    "secretCreate": "Create the security question",
+    "secretChange": "Change the security question"
   },
   "profileActions": {
     "pickCharacter": "Choose a character from the catalogue",
@@ -1896,7 +1933,9 @@
     "badFormat": "Invalid image format (use JPG, PNG or WEBP)",
     "tooBig": "Image too large",
     "notImage": "The file doesn't look like a valid image",
-    "uploaded": "Image uploaded!"
+    "uploaded": "Image uploaded!",
+    "secretSaved": "Security question saved!",
+    "wrongPassword": "The current password is not correct"
   },
   "organize": {
     "title": "Organize your seasons",
@@ -2233,7 +2272,10 @@
     "blockConfirm": "Block {nick}? They won't be able to log in any more.",
     "delete": "Delete",
     "deleteConfirm": "Permanently delete {nick} with all their portfolios?",
-    "tempFor": "Temporary password for <b>{nick}</b>:"
+    "tempFor": "Temporary password for <b>{nick}</b>:",
+    "secretYes": "🔐 security question",
+    "secretNo": "no security question",
+    "secretIntro": "Players with a <b>security question</b> (🔐) can reset their password themselves from the sign-in page: you'll get a message. The others have to ask you for a reset."
   },
   "masterCalendar": {
     "holidays": "Upcoming NYSE holidays",
@@ -2729,6 +2771,14 @@
     "robinHood": {
       "title": "«{season}»: you have a {pct} Robin Hood",
       "body": "It can only be played on day 1 of round {n}, on one of your stocks."
+    },
+    "passwordRecovered": {
+      "title": "{nick} reset their password with the security question",
+      "body": "Nothing to do. If the player tells you it wasn't them, reset their password from Master → Players."
+    },
+    "passwordChangedSelf": {
+      "title": "Your password was changed with the security question",
+      "body": "If it wasn't you, tell the Master right away: they'll reset your password and you can pick a new security question from your Profile."
     }
   },
   "news": {

@@ -511,7 +511,7 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
             ["/clan/w01.svg", "Clan", "The Take Profit Arena clans: create yours (it's born straight away, no approval needed) or join an existing one; the Leader changes name, motto and crest, signs the clan up for Arenas and picks the roster."],
             ["/cards/jolly.svg", "Cards", "Your cards, with the explanation and an example for each one. Before confirming you see the days covered; Shield and Lucky Shot work on their own."],
             ["/guide/bell.svg", "Messages", "The bell at the top, with the number of messages to read: new seasons, reminders on the portfolio deadline day, portfolio carried over or penalty, cards won, attacks taken or blocked, news from your clan."],
-            ["/guide/key.svg", "Profile", "Change your avatar (even with your own photo), your password and your language."],
+            ["/guide/key.svg", "Profile", "Change your avatar (even with your own photo), your password, your security question and your language."],
             ["/guide/bulb.svg", "About", "At the bottom of every page: who created the game, the site version and what's new in each version."],
             ["/guide/search.svg", "Player pages", "Click a name in any standings: stats, trophies, history and, once the round has started, their portfolio."],
           ].map(([icon, title, text]) => (
@@ -617,7 +617,10 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
       <Section id="faq" icon="/guide/question.svg" kicker="Chapter 11" title="FAQ">
         <div className="space-y-2">
           {[
-            ["I forgot my password, what do I do?", "Ask the Master: you'll get a temporary password and at your first sign-in you'll choose a new one. No email needed."],
+            [
+              "I forgot my password, what do I do?",
+              "On the sign-in page press «Forgot your password?», enter your nickname and answer the security question you chose when you signed up: you pick a new password yourself (capitals, accents and spaces in the answer don't matter) and the Master gets a notice. If your account has no security question (accounts created before version 3.1), ask the Master: you'll get a temporary password and at your first sign-in you'll choose a new one; then add the question from your Profile. No email needed.",
+            ],
             ["Why isn't the price in the editor the purchase price?", "In the editor you see the price right now (a few minutes late). The real purchase happens at the closing price on the deadline day."],
             ["Can I change my portfolio halfway through a round?", "No: the portfolio stays put until the end of the round and you change it at rebalancing. The only exception is the Transfer Window card."],
             ["I can't find a stock in the search.", "Try the English name or the exact symbol (e.g. ENI.MI for Eni in Milan, 7203.T for Toyota in Tokyo) and use “Add the exact symbol”. ETFs and funds aren't allowed."],

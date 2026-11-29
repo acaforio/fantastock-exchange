@@ -32,6 +32,37 @@ export default function RegisterPage() {
         </div>
       </div>
 
+      <div className="grid gap-5 sm:grid-cols-3">
+        <div className="sm:col-span-2">
+          <label className="label" htmlFor="secretQuestion">{t("secretQuestion")}</label>
+          <input
+            id="secretQuestion"
+            name="secretQuestion"
+            defaultValue={state?.values?.secretQuestion}
+            className="input"
+            maxLength={120}
+            minLength={8}
+            required
+            autoComplete="off"
+            placeholder={t("secretQuestionPlaceholder")}
+          />
+        </div>
+        <div>
+          <label className="label" htmlFor="secretAnswer">{t("secretAnswer")}</label>
+          <input
+            id="secretAnswer"
+            name="secretAnswer"
+            defaultValue={state?.values?.secretAnswer}
+            className="input"
+            maxLength={80}
+            minLength={3}
+            required
+            autoComplete="off"
+          />
+        </div>
+        <p className="text-sm text-muted sm:col-span-3">{t("secretHelp")}</p>
+      </div>
+
       <div>
         <span className="label">{t("chooseCharacter")}</span>
         <AvatarPicker />

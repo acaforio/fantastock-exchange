@@ -141,6 +141,13 @@
       "when": 1795363552363,
       "tag": "0019_lingue",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795979527063,
+      "tag": "0020_domanda_segreta",
+      "breakpoints": true
     }
   ]
 }

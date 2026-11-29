@@ -12,6 +12,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "3.1",
+    date: "2026-11-29",
+    title: "Password dimenticata? Ci pensi da solo",
+    kind: "feature",
+    items: [
+      "🔐 Domanda segreta: chi si iscrive sceglie una domanda e la sua risposta. Se dimentichi la password, nella pagina di accesso premi «Password dimenticata?», rispondi e ne scegli una nuova da solo, senza email e senza aspettare il Master (che riceve comunque un avviso). Maiuscole, accenti e spazi della risposta non contano.",
+      "Sei già iscritto? Aggiungi la tua domanda segreta dal Profilo (serve la password attuale): finché non ce l'hai, per una password dimenticata devi chiedere al Master.",
+      "Per sicurezza la risposta è salvata cifrata (nessuno può leggerla, nemmeno il Master), dopo 5 risposte sbagliate il recupero si ferma per un'ora e, se la password viene cambiata così, lo trovi scritto nella campanella.",
+      "🌐 Con le lingue accese, chi non è ancora entrato vede accesso, registrazione, Guida e About in inglese; con il mappamondo può passare all'italiano. Chi è già iscritto continua a vedere la sua lingua.",
+    ],
+  },
+  {
     version: "3.0",
     date: "2026-11-28",
     title: "FantaStock parla anche inglese",

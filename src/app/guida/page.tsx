@@ -611,7 +611,7 @@ export default async function GuidePage() {
                   ["/clan/w01.svg", "Clan", "I clan della Take Profit Arena: crei il tuo (nasce subito, senza approvazione) o entri in uno esistente; il Leader cambia nome, motto e stemma, iscrive il clan alle Arene e sceglie la rosa."],
                   ["/cards/jolly.svg", "Carte", "Le tue carte, con la spiegazione e un esempio per ognuna. Prima di confermare vedi i giorni coperti; Scudo e Colpo di K. funzionano da soli."],
                   ["/guide/bell.svg", "Messaggi", "La campanella in alto, col numero dei messaggi da leggere: nuove stagioni, promemoria il giorno della scadenza del portafoglio, portafoglio copiato o penalità, carte vinte, attacchi subiti o parati, notizie del tuo clan."],
-                  ["/guide/key.svg", "Profilo", "Cambi avatar (anche con una tua foto), password e lingua."],
+                  ["/guide/key.svg", "Profilo", "Cambi avatar (anche con una tua foto), password, domanda segreta e lingua."],
                   ["/guide/bulb.svg", "About", "In fondo a ogni pagina: chi ha creato il gioco, la versione del sito e le novità di ogni versione."],
                   ["/guide/search.svg", "Pagine dei giocatori", "Clicca un nome in qualsiasi classifica: statistiche, trofei, storico e, a sessione partita, il suo portafoglio."],
                 ].map(([icon, title, text]) => (
@@ -717,7 +717,10 @@ export default async function GuidePage() {
             <Section id="faq" icon="/guide/question.svg" kicker="Capitolo 11" title="Domande frequenti">
               <div className="space-y-2">
                 {[
-                  ["Ho dimenticato la password, che faccio?", "Chiedi al Master: ti darà una password temporanea e al primo accesso ne sceglierai una nuova. Non serve nessuna email."],
+                  [
+                    "Ho dimenticato la password, che faccio?",
+                    "Nella pagina di accesso premi «Password dimenticata?», scrivi il nickname e rispondi alla domanda segreta che hai scelto alla registrazione: ne scegli una nuova da solo (maiuscole, accenti e spazi della risposta non contano) e il Master riceve un avviso. Se il tuo account non ha la domanda segreta (account creati prima della versione 3.1), chiedi al Master: ti darà una password temporanea e al primo accesso ne sceglierai una nuova; poi aggiungi la domanda dal Profilo. Non serve nessuna email.",
+                  ],
                   ["Perché il prezzo nell'editor non è quello di acquisto?", "Nell'editor vedi il prezzo di adesso (con qualche minuto di ritardo). L'acquisto vero avviene al prezzo di chiusura del giorno di scadenza."],
                   ["Posso cambiare portafoglio a metà sessione?", "No: il portafoglio resta fermo fino alla fine della sessione e lo cambi nel ribilanciamento. L'unica eccezione è la carta Mercato di riparazione."],
                   ["Non trovo un'azione nella ricerca.", "Prova col nome in inglese o col simbolo esatto (es. ENI.MI per Eni a Milano, 7203.T per Toyota a Tokyo) e usa “Aggiungi il simbolo esatto”. ETF e fondi non sono ammessi."],

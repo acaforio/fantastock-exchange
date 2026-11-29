@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Avatar";
 import { AvatarForm } from "./AvatarForm";
 import { UploadAvatar } from "./UploadAvatar";
 import { LanguagePicker } from "./LanguagePicker";
+import { SecretQuestionForm } from "./SecretQuestionForm";
 import { languageOptions, languagesVisible } from "@/components/LanguageSwitch";
 import { getFormat, getI18nSettings, getTranslations } from "@/i18n/server";
 import { DEFAULT_LOCALE, LOCALE_INFO, isLocale } from "@/i18n/locales";
@@ -65,6 +66,23 @@ export default async function ProfilePage() {
           )}
         </section>
       )}
+
+      <section className="panel" aria-label={t("secretTitle")}>
+        <div className="band">
+          <h2>{t("secretTitle")}</h2>
+        </div>
+        <div className="space-y-3 p-4 sm:p-5">
+          <p className="text-muted">{t("secretIntro")}</p>
+          {user.secretQuestion ? (
+            <p className="break-words text-ivory">{t("secretCurrent", { question: user.secretQuestion })}</p>
+          ) : (
+            <p className="border border-line bg-tint-warn px-3 py-2 text-amber">{t("secretMissing")}</p>
+          )}
+          <I18nProvider namespaces={["profileForm"]}>
+            <SecretQuestionForm hasQuestion={!!user.secretQuestion} />
+          </I18nProvider>
+        </div>
+      </section>
 
       {showLanguages && (
         <section className="panel" aria-label={tl("label")}>

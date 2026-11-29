@@ -33,6 +33,12 @@ export const users = pgTable(
     loginLockedUntil: timestamp("login_locked_until", { withTimezone: true }),
     // lingua scelta dal giocatore (Profilo o icona 🌐); vuota = segue la lingua predefinita del sito
     locale: varchar("locale", { length: 8 }),
+    // password dimenticata: domanda segreta scritta dal giocatore e risposta normalizzata e cifrata (vuote negli account nati prima della 3.1)
+    secretQuestion: varchar("secret_question", { length: 120 }),
+    secretAnswerHash: text("secret_answer_hash"),
+    // risposte sbagliate di fila e blocco temporaneo del recupero (separati dagli errori di login)
+    recoveryFailed: integer("recovery_failed").notNull().default(0),
+    recoveryLockedUntil: timestamp("recovery_locked_until", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex("users_nickname_lower_idx").on(t.nicknameLower)],
@@ -520,7 +526,7 @@ export const messages = pgTable(
     senderId: integer("sender_id").references(() => users.id, { onDelete: "set null" }),
     seasonId: integer("season_id").references(() => seasons.id, { onDelete: "cascade" }),
     clanId: integer("clan_id"),
-    kind: varchar("kind", { length: 20 }).notNull(), // scadenza | portafoglio | carta | attacco | clan | arena | stagione
+    kind: varchar("kind", { length: 20 }).notNull(), // scadenza | portafoglio | carta | attacco | clan | arena | stagione | account
     title: varchar("title", { length: 160 }).notNull(),
     body: text("body"),
     link: varchar("link", { length: 200 }),

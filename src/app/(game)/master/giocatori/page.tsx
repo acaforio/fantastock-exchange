@@ -28,7 +28,8 @@ export default async function PlayersPage() {
         </div>
       </div>
       <div className="p-4 sm:p-5">
-        <p className="mb-5 text-muted">{t.rich("intro", { b: (c) => <b className="text-ink">{c}</b> })}</p>
+        <p className="mb-3 text-muted">{t.rich("intro", { b: (c) => <b className="text-ink">{c}</b> })}</p>
+        <p className="mb-5 text-muted">{t.rich("secretIntro", { b: (c) => <b className="text-ink">{c}</b> })}</p>
         <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
           {users.map((u) => {
             const custom = parseAvatar(u.avatar).custom;
@@ -42,6 +43,11 @@ export default async function PlayersPage() {
                     {u.role !== "master" && u.privileged && <span className="rounded bg-gold/15 px-1.5 text-xs text-gold-bright">⭐ Privilege</span>}
                     {u.blocked && <span className="rounded bg-loss/20 px-1.5 text-xs text-loss">{t("blocked")}</span>}
                     {u.mustChangePassword && <span className="rounded bg-gold/15 px-1.5 text-xs text-gold-bright">{t("tempPassword")}</span>}
+                    {u.secretAnswerHash ? (
+                      <span className="text-xs text-muted">{t("secretYes")}</span>
+                    ) : (
+                      <span className="text-xs text-muted/70">{t("secretNo")}</span>
+                    )}
                   </div>
                   <div className="text-sm text-muted">
                     {t("since", { title: avatarTitle(u.avatar, asTr(names)), date: f.fmtDateRome(u.createdAt) })}

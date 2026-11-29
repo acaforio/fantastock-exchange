@@ -7,6 +7,8 @@ import { requireUser } from "@/lib/auth";
 import { isValidAvatar } from "@/lib/avatars";
 import type { FormState } from "@/lib/validation";
 import { getTranslations } from "@/i18n/server";
+import bcrypt from "bcryptjs";
+import { cleanQuestion, normalizeAnswer, secretProblem } from "@/lib/recovery";
 
 export async function updateAvatar(_prev: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser();
@@ -51,4 +53,23 @@ export async function uploadAvatar(dataUrl: string): Promise<FormState> {
     .where(eq(schema.users.id, user.id));
   revalidatePath("/", "layout");
   return { ok: true, message: t("uploaded") };
+}
+
+/** Domanda segreta (password dimenticata): si crea o si cambia con la password attuale */
+export async function setSecretQuestion(_prev: FormState, formData: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const [t, ta] = await Promise.all([getTranslations("profileActions"), getTranslations("auth")]);
+  const question = String(formData.get("secretQuestion") ?? "");
+  const answer = String(formData.get("secretAnswer") ?? "");
+  const current = String(formData.get("current") ?? "");
+  const problem = secretProblem(question, answer, current);
+  if (problem) return { error: ta.has(problem as Parameters<typeof ta>[0]) ? ta(problem as Parameters<typeof ta>[0]) : problem };
+  if (!(await bcrypt.compare(current, user.passwordHash))) return { error: t("wrongPassword") };
+  const db = await getDb();
+  await db
+    .update(schema.users)
+    .set({ secretQuestion: cleanQuestion(question), secretAnswerHash: await bcrypt.hash(normalizeAnswer(answer), 10), recoveryFailed: 0, recoveryLockedUntil: null })
+    .where(eq(schema.users.id, user.id));
+  revalidatePath("/profilo");
+  return { ok: true, message: t("secretSaved") };
 }

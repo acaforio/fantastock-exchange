@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Controllo veloce: senza cookie di sessione si va al login.
 // La verifica vera (firma, utente esistente e non bloccato) avviene nelle pagine.
-const PUBLIC = ["/login", "/registrati", "/guida", "/about"];
+const PUBLIC = ["/login", "/registrati", "/password-dimenticata", "/guida", "/about"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

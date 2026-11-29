@@ -32,7 +32,11 @@ export default function LoginPage() {
           {t("openAccount")}
         </Link>
       </p>
-      <p className="text-center text-sm text-muted/80">{t("forgotPassword")}</p>
+      <p className="text-center text-sm">
+        <Link href="/password-dimenticata" className="text-cyan hover:underline">
+          {t("forgotPassword")}
+        </Link>
+      </p>
     </form>
   );
 }

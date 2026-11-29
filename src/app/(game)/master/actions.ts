@@ -398,7 +398,7 @@ export async function resetPassword(userId: number): Promise<PlayerActionResult>
     const temp = `${WORDS[randomInt(WORDS.length)]}-${randomInt(1000, 10000)}`;
     await db
       .update(schema.users)
-      .set({ passwordHash: await bcrypt.hash(temp, 10), mustChangePassword: true, failedLogins: 0, loginLockedUntil: null })
+      .set({ passwordHash: await bcrypt.hash(temp, 10), mustChangePassword: true, failedLogins: 0, loginLockedUntil: null, recoveryFailed: 0, recoveryLockedUntil: null })
       .where(eq(schema.users.id, userId));
     revalidatePath("/master/giocatori");
     return { tempPassword: temp, message: (await masterT())("tempPassword") };

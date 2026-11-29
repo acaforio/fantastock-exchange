@@ -7,7 +7,7 @@ import { italianText, renderText, type StoredText } from "./notice-text";
 /** Collegamento che sceglie la stagione e apre la pagina (con più stagioni aperte il messaggio porta al posto giusto) */
 export const seasonLink = (seasonId: number, to: string) => `/vai-stagione/${seasonId}?to=${encodeURIComponent(to)}`;
 
-export type MessageKind = "stagione" | "scadenza" | "portafoglio" | "carta" | "attacco" | "clan" | "arena";
+export type MessageKind = "stagione" | "scadenza" | "portafoglio" | "carta" | "attacco" | "clan" | "arena" | "account";
 
 export type NewMessage = {
   kind: MessageKind;

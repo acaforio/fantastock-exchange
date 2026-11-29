@@ -14,6 +14,7 @@ const ICON: Record<string, string> = {
   attacco: "⚔️",
   clan: "🛡️",
   arena: "🏟️",
+  account: "🔐",
 };
 
 /** Messaggi: notifiche importanti per il gioco, con le non lette in evidenza */
