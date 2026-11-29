@@ -439,9 +439,10 @@ export default async function GuidePage() {
               </div>
               <Sub>Chi organizza le stagioni e fino a quando si cambiano</Sub>
               <p id="organizzatori" className="scroll-mt-28">
-                Le stagioni le apre il <b>Master</b> oppure un giocatore <b>⭐ Privilege</b>: è uno stato che il Master dà (e toglie) a chi vuole. Il Privilege apre le sue
-                stagioni, di ogni tipo, dalla pagina <b>Organizza</b> (la trovi nel Profilo) e continua a giocare come tutti; le funzioni di amministrazione del gioco
-                restano al Master, che può anche modificare o eliminare le stagioni dei Privilege. Lo stato di ognuno (Ordinary o Privilege) è scritto nel suo Profilo.
+                Le stagioni le apre il <b>Master</b> oppure un giocatore <b>⭐ Privilege</b>: ogni giocatore nasce Privilege e il Master può togliere (e ridare) questo stato.
+                Il Privilege apre le sue stagioni, di ogni tipo, dalla pagina <b>Organizza</b> (la trovi nel Profilo e nella Dashboard; al massimo 2 aperte insieme) e
+                continua a giocare come tutti; le funzioni di amministrazione del gioco restano al Master, che può anche modificare o eliminare le stagioni dei giocatori.
+                Lo stato di ognuno (Ordinary o Privilege) è scritto nel suo Profilo.
               </p>
               <p>
                 I parametri di una stagione si possono <b>cambiare fino alla scadenza del 1° portafoglio</b> (per esempio date e durata): tutti ricevono un messaggio e il
@@ -732,7 +733,7 @@ export default async function GuidePage() {
                   ["Perché la mia opzione costa più di quella di un altro?", "Perché il tuo portafoglio si muove di più (volatilità più alta): è più probabile che l'opzione paghi, quindi costa di più. Nella scheda, sotto «Come è stato calcolato questo prezzo», trovi tutti i numeri del conto."],
                   ["Cosa sono le righe con la cornice tratteggiata in classifica?", "Sono i benchmark: portafogli di confronto scelti dal Master. Ti dicono se stai battendo il mercato, ma sono fuori gara."],
                   ["Il Master gioca?", "No: il Master organizza la gara e non partecipa. Non ha portafoglio, non riceve carte e non è contato tra i giocatori."],
-                  ["Cos'è lo stato Privilege?", "Lo dà il Master a chi vuole: un giocatore Privilege può aprire le sue stagioni (anche Take Profit Arena) dalla pagina Organizza e cambiarne i parametri fino alla scadenza del 1° portafoglio. Continua a giocare come tutti; le funzioni di amministrazione restano al Master. Il tuo stato (Ordinary o Privilege) è nel Profilo."],
+                  ["Cos'è lo stato Privilege?", "Ce l'hanno tutti i giocatori fin dall'iscrizione (il Master può toglierlo e ridarlo): un giocatore Privilege può aprire le sue stagioni (anche Take Profit Arena, al massimo 2 aperte insieme) dalla pagina Organizza e cambiarne i parametri fino alla scadenza del 1° portafoglio. Continua a giocare come tutti; le funzioni di amministrazione restano al Master. Il tuo stato (Ordinary o Privilege) è nel Profilo."],
                   ["Le regole di una stagione possono cambiare dopo che ho registrato il portafoglio?", "Sì, ma solo fino alla scadenza del 1° portafoglio: ricevi un messaggio con le regole nuove. Se il tuo portafoglio non le rispetta più (per esempio cambia il numero di azioni) viene annullato e il messaggio ti chiede di rifarlo. Dopo la scadenza nulla cambia più."],
                   ["Posso vedere il sito in inglese?", "Sì, quando il Master accende le lingue: la scegli con il mappamondo 🌐 in alto o nel Profilo. Nickname, nomi di stagioni e clan, motti e messaggi della Radio restano come sono stati scritti."],
                   ["Posso perdere soldi veri?", "Mai. Tutto è virtuale: l'unica cosa che puoi perdere è l'onore davanti agli amici."],

@@ -71,12 +71,16 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
       passwordHash: await bcrypt.hash(password, 10),
       avatar,
       role: n === 0 ? "master" : "player",
+      // dalla 3.2 ogni giocatore nasce «Privilege» (può creare stagioni): il Master glielo può togliere
+      privileged: true,
       // lingua scelta con l'icona 🌐 prima di iscriversi: resta nell'account
       locale: chosenLocale,
       secretQuestion: cleanQuestion(secretQuestion),
       secretAnswerHash: await bcrypt.hash(normalizeAnswer(secretAnswer), 10),
     })
     .returning({ id: schema.users.id });
+  // il sito è pubblico: il Master sa chi si è iscritto (e può togliergli il Privilege, bloccarlo o eliminarlo)
+  if (n > 0) await notify(db, await masterIds(db), { kind: "account", text: tx("notices.newPlayer", { nick: nickname }), link: "/master/giocatori" });
 
   await createSession(user.id);
   redirect("/");

@@ -1,5 +1,14 @@
 // Chi può creare e gestire le stagioni (funzioni pure): il Master tutte; un giocatore «Privilege» le sue.
+// Dalla 3.2 ogni giocatore nasce «Privilege» (il Master glielo può togliere e ridare).
 // Il Privilege resta un giocatore in tutto il resto (gioca, entra nei clan) e non usa le funzioni di amministrazione.
+
+/** Stagioni aperte (non concluse) che un giocatore può avere create da lui nello stesso momento: il sito è pubblico, il motore le calcola tutte */
+export const MAX_OPEN_SEASONS_PER_PLAYER = 2;
+
+/** Può aprirne un'altra, contando le sue stagioni ancora aperte (il Master senza limiti) */
+export function withinSeasonLimit(user: { role: string }, openCreated: number): boolean {
+  return isMaster(user) || openCreated < MAX_OPEN_SEASONS_PER_PLAYER;
+}
 
 export type SeasonUser = { id: number; role: string; privileged: boolean };
 

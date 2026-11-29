@@ -4,6 +4,14 @@
 import type { Release } from "./version";
 
 export const RELEASES_EN: Record<string, Pick<Release, "title" | "items">> = {
+  "3.2": {
+    title: "Everyone can organize a season",
+    items: [
+      "⭐ Every player is «Privilege»: from the Organize page (in your Profile and on the Dashboard) you can open your own seasons, Take Profit Arena too, and edit them until the 1st portfolio deadline. You keep playing as usual. At most 2 open seasons created by you at the same time.",
+      "The Master is still in charge of the game: they can take away (and give back) Privilege, edit or delete any season, block or delete an account. They get a message when a new player signs up and when a player opens a season.",
+      "If the account of a clan's Leader is deleted, the role passes to the member who joined first (before, the clan was left without a Leader).",
+    ],
+  },
   "3.1": {
     title: "Forgot your password? Sort it out yourself",
     items: [

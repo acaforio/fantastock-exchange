@@ -148,6 +148,13 @@
       "when": 1795979527063,
       "tag": "0020_domanda_segreta",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795982747387,
+      "tag": "0021_privilege_per_tutti",
+      "breakpoints": true
     }
   ]
 }

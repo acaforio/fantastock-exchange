@@ -24,8 +24,8 @@ export const users = pgTable(
     passwordHash: text("password_hash").notNull(),
     avatar: text("avatar").notNull(), // "stile:seme" DiceBear
     role: varchar("role", { length: 10 }).notNull().default("player"), // master | player
-    // stato «Privilege» (dato e tolto dal Master): il giocatore può anche creare e gestire le sue stagioni; resta un giocatore in tutto il resto
-    privileged: boolean("privileged").notNull().default(false),
+    // stato «Privilege» (di base per tutti dalla 3.2; il Master lo toglie e lo ridà): il giocatore può anche creare e gestire le sue stagioni; resta un giocatore in tutto il resto
+    privileged: boolean("privileged").notNull().default(true),
     mustChangePassword: boolean("must_change_password").notNull().default(false),
     blocked: boolean("blocked").notNull().default(false),
     // protezione dai tentativi a raffica: errori di password consecutivi e blocco temporaneo dell'accesso

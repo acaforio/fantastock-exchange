@@ -451,7 +451,7 @@
   },
   "portfolio": {
     "title": "Portfolio",
-    "noSeason": "No season is open: when the Master creates one, you'll build your portfolio here.",
+    "noSeason": "No season is open: when one opens, you'll build your portfolio here.",
     "titleSeason": "Portfolio · {season}",
     "notPlayingOpen": "You're not playing in this season. Sign up to build your portfolio:",
     "notPlayedClosed": "You didn't play in this season.",
@@ -1897,9 +1897,9 @@
     "rolePlayer": "Trader",
     "changePassword": "Change password",
     "status": "Player status",
-    "privilegeText": "The Master has given you <b>Privilege</b> status: as well as playing, you can <b>create your own seasons</b> (Take Profit Arena too) and edit them until the 1st portfolio deadline. Running the game stays with the Master, who can also edit or delete the seasons you create.",
+    "privilegeText": "Like every player you have <b>Privilege</b> status: as well as playing, you can <b>create your own seasons</b> (Take Profit Arena too, at most 2 open at once) and edit them until the 1st portfolio deadline. Running the game stays with the Master, who can edit or delete the seasons you create and remove your Privilege.",
     "organize": "Organize your seasons →",
-    "ordinaryText": "You play in all open seasons. With <b>Privilege</b> status, which the Master assigns, you could also create your own seasons.",
+    "ordinaryText": "You play in all open seasons. The Master removed your <b>Privilege</b> status, so you can't create seasons: if you think it's a mistake, write to them.",
     "changeAvatar": "Change character",
     "changeAvatarIntro": "Pick from the catalogue and save.",
     "uploadTitle": "Or upload your own image",
@@ -1939,7 +1939,7 @@
   },
   "organize": {
     "title": "Organize your seasons",
-    "intro": "Like the Master, you can open seasons of any kind (Classic or Take Profit Arena) and <b>change their settings until the 1st portfolio deadline</b>. You can also play in them, like everyone else: the other players' drafts stay secret from you too. Running the game (players, prices, engine, benchmarks) stays with the Master, who can also edit or delete the seasons you create.",
+    "intro": "Like the Master, you can open seasons of any kind (Classic or Take Profit Arena) and <b>change their settings until the 1st portfolio deadline</b>. You can also play in them, like everyone else: the other players' drafts stay secret from you too. Running the game (players, prices, engine, benchmarks) stays with the Master, who can also edit or delete the seasons you create. You can have at most <b>2 open seasons</b> created by you at the same time.",
     "saved": "✓ <b>Changes saved.</b> The players have received a message with the new rules.",
     "newSeason": "New season",
     "past": "Your completed seasons",
@@ -2252,11 +2252,12 @@
     "playerDeleted": "Player deleted",
     "dateInvalid": "Invalid date",
     "alreadyClosed": "The market is already closed that day ({reason})",
-    "closureAdded": "Closure added"
+    "closureAdded": "Closure added",
+    "tooManyOpen": "You already have {max} open seasons you created: to open another, wait for one to end (or delete one that hasn't started yet)."
   },
   "masterPlayers": {
     "title": "Registered players",
-    "intro": "Sign-up is open. If a friend forgets their password, press <b>Reset password</b> and give them the temporary password: at their first login they'll have to choose a new one. With <b>Grant Privilege</b> a player can also create their own seasons (Organize page) and keeps playing; running the game stays with you.",
+    "intro": "Sign-up is open and <b>every player starts as Privilege</b>: they can create their own seasons (Organize page, at most 2 open at once) and keep playing; running the game stays with you. With <b>Revoke Privilege</b> you take away season creation (their seasons stay and you manage them), with <b>Block</b> you stop them logging in, with <b>Delete</b> you remove them. If a player forgets their password and has no security question, press <b>Reset password</b> and give them the temporary password.",
     "blocked": "blocked",
     "tempPassword": "temporary password",
     "since": "{title} · joined {date}",
@@ -2271,7 +2272,7 @@
     "block": "Block",
     "blockConfirm": "Block {nick}? They won't be able to log in any more.",
     "delete": "Delete",
-    "deleteConfirm": "Permanently delete {nick} with all their portfolios?",
+    "deleteConfirm": "Permanently delete {nick} with all their portfolios and messages? The seasons they created stay (you manage them); if they lead a clan, the role passes to the longest-standing member.",
     "tempFor": "Temporary password for <b>{nick}</b>:",
     "secretYes": "🔐 security question",
     "secretNo": "no security question",
@@ -2721,8 +2722,8 @@
       "body": "New 1st portfolio deadline: {date}, at {time}. The Leaders can still fix their rosters to reach the quorum."
     },
     "privilegeOn": {
-      "title": "You're now a «Privilege» player ⭐",
-      "body": "The Master gave you «Privilege» status: now you can create your own seasons (Take Profit Arena too) from the Organize page, and edit them until the 1st portfolio deadline. You keep playing as usual."
+      "title": "You're a «Privilege» player again ⭐",
+      "body": "The Master gave you back «Privilege» status: you can create your own seasons (Take Profit Arena too) from the Organize page, and edit them until the 1st portfolio deadline. You keep playing as usual."
     },
     "privilegeOff": {
       "title": "«Privilege» status revoked",
@@ -2779,6 +2780,18 @@
     "passwordChangedSelf": {
       "title": "Your password was changed with the security question",
       "body": "If it wasn't you, tell the Master right away: they'll reset your password and you can pick a new security question from your Profile."
+    },
+    "newPlayer": {
+      "title": "New player: {nick}",
+      "body": "They've just signed up and are «Privilege» like everyone (they can create seasons). From Master → Players you can remove their Privilege, block or delete them."
+    },
+    "seasonByPlayer": {
+      "title": "{nick} opened the season «{name}»",
+      "body": "You can check, edit or delete it from Master → Season."
+    },
+    "leaderAfterDelete": {
+      "title": "You're now the Leader of the clan «{clan}»",
+      "body": "The Master deleted {nick}'s account: the Leader role passed to you, the longest-standing member of the clan."
     }
   },
   "news": {

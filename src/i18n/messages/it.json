@@ -451,7 +451,7 @@
   },
   "portfolio": {
     "title": "Portafoglio",
-    "noSeason": "Nessuna stagione aperta: quando il Master la crea potrai costruire qui il tuo portafoglio.",
+    "noSeason": "Nessuna stagione aperta: quando ne verrà aperta una potrai costruire qui il tuo portafoglio.",
     "titleSeason": "Portafoglio · {season}",
     "notPlayingOpen": "Non partecipi a questa stagione. Iscriviti per costruire il tuo portafoglio:",
     "notPlayedClosed": "Non hai partecipato a questa stagione.",
@@ -1897,9 +1897,9 @@
     "rolePlayer": "Trader",
     "changePassword": "Cambia password",
     "status": "Stato del giocatore",
-    "privilegeText": "Il Master ti ha dato lo stato <b>Privilege</b>: oltre a giocare puoi <b>creare le tue stagioni</b> (anche Take Profit Arena) e modificarle fino alla scadenza del 1° portafoglio. Le funzioni di amministrazione del gioco restano al Master, che può anche modificare o eliminare le stagioni che crei.",
+    "privilegeText": "Come tutti i giocatori hai lo stato <b>Privilege</b>: oltre a giocare puoi <b>creare le tue stagioni</b> (anche Take Profit Arena, al massimo 2 aperte insieme) e modificarle fino alla scadenza del 1° portafoglio. Le funzioni di amministrazione del gioco restano al Master, che può modificare o eliminare le stagioni che crei e toglierti il Privilege.",
     "organize": "Organizza le tue stagioni →",
-    "ordinaryText": "Giochi in tutte le stagioni aperte. Con lo stato <b>Privilege</b>, che assegna il Master, potresti anche creare stagioni tue.",
+    "ordinaryText": "Giochi in tutte le stagioni aperte. Il Master ti ha tolto lo stato <b>Privilege</b>, quindi non puoi creare stagioni: se pensi sia un errore, scrivigli.",
     "changeAvatar": "Cambia personaggio",
     "changeAvatarIntro": "Scegli dal catalogo e salva.",
     "uploadTitle": "Oppure carica una tua immagine",
@@ -1939,7 +1939,7 @@
   },
   "organize": {
     "title": "Organizza le tue stagioni",
-    "intro": "Come il Master, puoi aprire stagioni di ogni tipo (classiche o Take Profit Arena) e <b>cambiarne i parametri fino alla scadenza del 1° portafoglio</b>. Puoi anche giocarci, come tutti gli altri: le bozze degli altri giocatori restano segrete anche per te. Le funzioni di amministrazione (giocatori, prezzi, motore, benchmark) restano al Master, che può anche modificare o eliminare le stagioni che crei.",
+    "intro": "Come il Master, puoi aprire stagioni di ogni tipo (classiche o Take Profit Arena) e <b>cambiarne i parametri fino alla scadenza del 1° portafoglio</b>. Puoi anche giocarci, come tutti gli altri: le bozze degli altri giocatori restano segrete anche per te. Le funzioni di amministrazione (giocatori, prezzi, motore, benchmark) restano al Master, che può anche modificare o eliminare le stagioni che crei. Puoi avere al massimo <b>2 stagioni aperte</b> create da te nello stesso momento.",
     "saved": "✓ <b>Modifiche salvate.</b> I giocatori hanno ricevuto un messaggio con le regole nuove.",
     "newSeason": "Nuova stagione",
     "past": "Le tue stagioni concluse",
@@ -2252,11 +2252,12 @@
     "playerDeleted": "Giocatore eliminato",
     "dateInvalid": "Data non valida",
     "alreadyClosed": "Quel giorno la Borsa è già chiusa ({reason})",
-    "closureAdded": "Chiusura aggiunta"
+    "closureAdded": "Chiusura aggiunta",
+    "tooManyOpen": "Hai già {max} stagioni aperte create da te: per aprirne un'altra aspetta che una finisca (o eliminane una non ancora partita)."
   },
   "masterPlayers": {
     "title": "Giocatori iscritti",
-    "intro": "L'iscrizione è libera. Se un amico dimentica la password, premi <b>Reset password</b> e comunicagli la password temporanea: al primo accesso dovrà sceglierne una nuova. Con <b>Concedi Privilege</b> un giocatore può anche creare le sue stagioni (pagina Organizza) e continua a giocare; le funzioni di amministrazione restano tue.",
+    "intro": "L'iscrizione è libera e <b>ogni giocatore nasce Privilege</b>: può creare le sue stagioni (pagina Organizza, al massimo 2 aperte insieme) e continua a giocare; le funzioni di amministrazione restano tue. Con <b>Revoca Privilege</b> gli togli la creazione delle stagioni (le sue restano e le gestisci tu), con <b>Blocca</b> gli impedisci di entrare, con <b>Elimina</b> lo cancelli. Se un giocatore dimentica la password e non ha la domanda segreta, premi <b>Reset password</b> e comunicagli la password temporanea.",
     "blocked": "bloccato",
     "tempPassword": "password temporanea",
     "since": "{title} · iscritto il {date}",
@@ -2271,7 +2272,7 @@
     "block": "Blocca",
     "blockConfirm": "Bloccare {nick}? Non potrà più entrare.",
     "delete": "Elimina",
-    "deleteConfirm": "Eliminare definitivamente {nick} con tutti i suoi portafogli?",
+    "deleteConfirm": "Eliminare definitivamente {nick} con tutti i suoi portafogli e messaggi? Le stagioni che ha creato restano (le gestisci tu); se è Leader di un clan il ruolo passa al membro più anziano.",
     "tempFor": "Password temporanea per <b>{nick}</b>:",
     "secretYes": "🔐 domanda segreta",
     "secretNo": "senza domanda segreta",
@@ -2721,8 +2722,8 @@
       "body": "Nuova scadenza del 1° portafoglio: {date}, ore {time}. I Leader possono ancora sistemare la rosa per raggiungere il quorum."
     },
     "privilegeOn": {
-      "title": "Sei diventato un giocatore «Privilege» ⭐",
-      "body": "Il Master ti ha dato lo stato «Privilege»: ora puoi creare le tue stagioni (anche Take Profit Arena) dalla pagina Organizza, e modificarle fino alla scadenza del 1° portafoglio. Continui a giocare come sempre."
+      "title": "Sei di nuovo un giocatore «Privilege» ⭐",
+      "body": "Il Master ti ha ridato lo stato «Privilege»: puoi creare le tue stagioni (anche Take Profit Arena) dalla pagina Organizza, e modificarle fino alla scadenza del 1° portafoglio. Continui a giocare come sempre."
     },
     "privilegeOff": {
       "title": "Stato «Privilege» revocato",
@@ -2779,6 +2780,18 @@
     "passwordChangedSelf": {
       "title": "La tua password è stata cambiata con la domanda segreta",
       "body": "Se non sei stato tu, avvisa subito il Master: resetterà la password e potrai scegliere una nuova domanda segreta dal Profilo."
+    },
+    "newPlayer": {
+      "title": "Nuovo giocatore: {nick}",
+      "body": "Si è appena iscritto ed è «Privilege» come tutti (può creare stagioni). Da Master → Giocatori puoi togliergli il Privilege, bloccarlo o eliminarlo."
+    },
+    "seasonByPlayer": {
+      "title": "{nick} ha aperto la stagione «{name}»",
+      "body": "Puoi controllarla, modificarla o eliminarla da Master → Stagione."
+    },
+    "leaderAfterDelete": {
+      "title": "Ora sei il Leader del clan «{clan}»",
+      "body": "Il Master ha eliminato l'account di {nick}: il ruolo di Leader è passato a te, che eri nel clan da più tempo."
     }
   },
   "news": {

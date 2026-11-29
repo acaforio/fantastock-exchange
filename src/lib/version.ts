@@ -12,6 +12,17 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "3.2",
+    date: "2026-11-29",
+    title: "Tutti possono organizzare una stagione",
+    kind: "feature",
+    items: [
+      "⭐ Ogni giocatore è «Privilege»: dalla pagina Organizza (nel Profilo e nella Dashboard) puoi aprire le tue stagioni, anche Take Profit Arena, e modificarle fino alla scadenza del 1° portafoglio. Continui a giocare come sempre. Al massimo 2 stagioni aperte create da te nello stesso momento.",
+      "Il Master resta il responsabile del gioco: può togliere (e ridare) il Privilege, modificare o eliminare qualsiasi stagione, bloccare o eliminare un account. Riceve un messaggio quando si iscrive un giocatore nuovo e quando un giocatore apre una stagione.",
+      "Se viene eliminato l'account del Leader di un clan, il ruolo passa al membro entrato per primo (prima il clan restava senza Leader).",
+    ],
+  },
+  {
     version: "3.1",
     date: "2026-11-29",
     title: "Password dimenticata? Ci pensi da solo",

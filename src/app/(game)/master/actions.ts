@@ -4,21 +4,22 @@ import bcrypt from "bcryptjs";
 import { randomInt } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, asc, count, eq, inArray, ne } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { requireMaster, requireSeasonCreator, type CurrentUser } from "@/lib/auth";
 import { getNow, getTodayNY } from "@/lib/clock";
 import { getExtraClosedDays, setSetting } from "@/lib/settings";
 import { buildSeasonPlan, planSessionChanges, validateSeasonParams, type SeasonParamsInput, type SeasonPlan } from "@/lib/season-plan";
 import { seasonEditable } from "@/lib/season-state";
-import { canManageSeason } from "@/lib/season-access";
+import { canManageSeason, MAX_OPEN_SEASONS_PER_PLAYER, withinSeasonLimit } from "@/lib/season-access";
 import { getSessions } from "@/lib/season";
 import { draftProblems } from "@/lib/draft-check";
 import { closedReason } from "@/lib/calendar";
 import { isCardType } from "@/lib/cards-catalog";
 import type { FormState } from "@/lib/validation";
 import { forgetSeasonState } from "@/lib/engine/engine";
-import { notify, playerIds, seasonLink } from "@/lib/messages";
+import { masterIds, notify, playerIds, seasonLink } from "@/lib/messages";
+import { deleteRadio } from "@/lib/radio";
 import { getFormat, getTranslations } from "@/i18n/server";
 import { asTr } from "@/i18n/tr";
 import { closedReasonText } from "@/lib/calendar";
@@ -169,6 +170,14 @@ export async function createSeason(_prev: FormState, formData: FormData): Promis
 
   // più stagioni possono essere aperte insieme: ognuna con i suoi iscritti, sessioni e risultati
   const db = await getDb();
+  if (user.role !== "master") {
+    // un giocatore ha al massimo MAX_OPEN_SEASONS_PER_PLAYER stagioni aperte create da lui (il sito è pubblico)
+    const [{ n }] = await db
+      .select({ n: count() })
+      .from(schema.seasons)
+      .where(and(eq(schema.seasons.createdBy, user.id), inArray(schema.seasons.status, ["scheduled", "active", "noquorum"])));
+    if (!withinSeasonLimit(user, n)) return { error: (await masterT())("tooManyOpen", { max: MAX_OPEN_SEASONS_PER_PLAYER }), values };
+  }
   const plan = buildSeasonPlan(p, today, extra);
   const createdId = await db.transaction(async (tx) => {
     const [season] = await tx
@@ -191,6 +200,14 @@ export async function createSeason(_prev: FormState, formData: FormData): Promis
     text: txt(p.arena ? "notices.newArena" : "notices.newSeason", { name: p.name, n: plan.numSessions, date: { date: first.entryDate }, time: { close: first.entryDate } }),
     link: `/guida/stagione/${createdId}`,
   });
+  // stagione aperta da un giocatore: il Master lo sa e può modificarla o eliminarla
+  if (user.role !== "master")
+    await notify(db, await masterIds(db), {
+      kind: "stagione",
+      seasonId: createdId,
+      text: txt("notices.seasonByPlayer", { nick: user.nickname, name: p.name }),
+      link: `/master?aperta=${createdId}`,
+    });
   revalidatePath("/", "layout");
   // la stagione appena creata si apre da sola nell'elenco
   redirect(`${homeOf(user)}?aperta=${createdId}`);
@@ -453,9 +470,30 @@ export async function removeCustomAvatar(userId: number): Promise<PlayerActionRe
 export async function deleteUser(userId: number): Promise<PlayerActionResult> {
   const master = await requireMaster();
   try {
-    const { db } = await targetUser(userId, master.id);
+    const { db, user } = await targetUser(userId, master.id);
+    // Leader di un clan: il ruolo passa al membro entrato prima; se era solo, il clan si scioglie (come quando l'ultimo esce)
+    const led = await db.select().from(schema.clans).where(and(eq(schema.clans.leaderId, userId), ne(schema.clans.status, "dissolved")));
+    for (const clan of led) {
+      const [heir] = await db
+        .select({ userId: schema.clanMembers.userId })
+        .from(schema.clanMembers)
+        .where(and(eq(schema.clanMembers.clanId, clan.id), ne(schema.clanMembers.userId, userId)))
+        .orderBy(asc(schema.clanMembers.joinedAt))
+        .limit(1);
+      if (heir) {
+        await db.update(schema.clans).set({ leaderId: heir.userId }).where(eq(schema.clans.id, clan.id));
+        await notify(db, [heir.userId], { kind: "clan", clanId: clan.id, text: txt("notices.leaderAfterDelete", { clan: clan.name, nick: user.nickname }), link: `/clan/${clan.id}` });
+      } else {
+        await db
+          .update(schema.clans)
+          .set({ status: "dissolved", decidedAt: new Date(), leaderId: null, nameLower: `~${clan.id}~${clan.nameLower}`.slice(0, 40) })
+          .where(eq(schema.clans.id, clan.id));
+        await deleteRadio(db, clan.id);
+      }
+    }
+    // portafogli, iscrizioni e messaggi se ne vanno con lui; le stagioni che ha creato restano e le gestisce il Master
     await db.delete(schema.users).where(eq(schema.users.id, userId));
-    revalidatePath("/master/giocatori");
+    revalidatePath("/", "layout");
     return { message: (await masterT())("playerDeleted") };
   } catch (e) {
     return { error: (e as Error).message };

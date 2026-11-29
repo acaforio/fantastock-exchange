@@ -339,10 +339,10 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
         </div>
         <Sub>Who organizes the seasons and until when they can change</Sub>
         <p id="organizzatori" className="scroll-mt-28">
-          Seasons are opened by the <b>Master</b> or by a <b>⭐ Privilege</b> player: it&apos;s a status the Master gives (and takes away) to whoever they like. A
-          Privilege player opens their own seasons, of any type, from the <b>Organize</b> page (you find it in the Profile) and keeps playing like everyone else;
-          the game&apos;s admin functions stay with the Master, who can also edit or delete the Privilege players&apos; seasons. Everyone&apos;s status (Ordinary
-          or Privilege) is written in their Profile.
+          Seasons are opened by the <b>Master</b> or by a <b>⭐ Privilege</b> player: every player starts as Privilege and the Master can take this status away
+          (and give it back). A Privilege player opens their own seasons, of any type, from the <b>Organize</b> page (you find it in the Profile and on the
+          Dashboard; at most 2 open at once) and keeps playing like everyone else; the game&apos;s admin functions stay with the Master, who can also edit or
+          delete the players&apos; seasons. Everyone&apos;s status (Ordinary or Privilege) is written in their Profile.
         </p>
         <p>
           A season&apos;s settings can be <b>changed until the 1st portfolio deadline</b> (for example dates and length): everyone gets a message and the Season
@@ -632,7 +632,7 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
             ["Why does my option cost more than someone else's?", "Because your portfolio moves more (higher volatility): the option is more likely to pay out, so it costs more. In the sheet, under «How this price was worked out», you find all the numbers of the calculation."],
             ["What are the rows with the dashed frame in the standings?", "They're the benchmarks: comparison portfolios chosen by the Master. They tell you whether you're beating the market, but they're out of the race."],
             ["Does the Master play?", "No: the Master organizes the race and doesn't take part. No portfolio, no cards, and not counted among the players."],
-            ["What is the Privilege status?", "The Master gives it to whoever they like: a Privilege player can open their own seasons (Take Profit Arena too) from the Organize page and change their settings until the 1st portfolio deadline. They keep playing like everyone else; the admin functions stay with the Master. Your status (Ordinary or Privilege) is in your Profile."],
+            ["What is the Privilege status?", "Every player has it from sign-up (the Master can take it away and give it back): a Privilege player can open their own seasons (Take Profit Arena too, at most 2 open at once) from the Organize page and change their settings until the 1st portfolio deadline. They keep playing like everyone else; the admin functions stay with the Master. Your status (Ordinary or Privilege) is in your Profile."],
             ["Can a season's rules change after I've saved my portfolio?", "Yes, but only until the 1st portfolio deadline: you get a message with the new rules. If your portfolio no longer meets them (for example the number of stocks changes) it's cancelled and the message asks you to redo it. After the deadline nothing changes any more."],
             ["Can I lose real money?", "Never. Everything is virtual: the only thing you can lose is face in front of your friends."],
             ["Can I play in English?", "Yes, once the Master has switched the languages on: choose it with the 🌐 globe at the top or in your Profile. Nicknames, season and clan names, mottos and Radio messages stay as they were written."],
