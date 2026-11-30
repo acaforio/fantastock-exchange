@@ -345,7 +345,7 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
           delete the players&apos; seasons. Everyone&apos;s status (Ordinary or Privilege) is written in their Profile.
         </p>
         <p>
-          A season&apos;s settings can be <b>changed until the 1st portfolio deadline</b> (for example dates and length): everyone gets a message and the Season
+          A season&apos;s settings can be <b>changed until the 1st portfolio deadline</b> (for example dates and length): everyone taking part gets a message and the Season
           rules are updated. Sign-ups, clan rosters and portfolios already saved stay; only if your portfolio no longer meets the new rules (for example the
           number of stocks changes) is it cancelled, and you get a message to redo it in time. After the deadline the settings don&apos;t change any more.
         </p>

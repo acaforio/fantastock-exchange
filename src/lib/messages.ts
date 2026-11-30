@@ -60,6 +60,25 @@ export async function playerIds(db: DB): Promise<number[]> {
   return rows.map((r) => r.id);
 }
 
+/**
+ * Chi partecipa a una stagione: gli iscritti (e, in un'Arena, i Leader dei clan iscritti); nelle stagioni vecchie senza iscrizione tutti i giocatori.
+ * Per i messaggi che riguardano solo chi gioca (es. «Regole aggiornate»: scelta dell'utente del 30/11, prima andava a tutti a ogni modifica).
+ */
+export async function seasonPlayerIds(db: DB, season: { id: number; enrollment: boolean }): Promise<number[]> {
+  if (!season.enrollment) return playerIds(db);
+  const [entries, leaders, active] = await Promise.all([
+    db.select({ id: schema.seasonEntries.userId }).from(schema.seasonEntries).where(eq(schema.seasonEntries.seasonId, season.id)),
+    db
+      .select({ id: schema.clans.leaderId })
+      .from(schema.seasonClans)
+      .innerJoin(schema.clans, eq(schema.clans.id, schema.seasonClans.clanId))
+      .where(eq(schema.seasonClans.seasonId, season.id)),
+    playerIds(db),
+  ]);
+  const wanted = new Set([...entries, ...leaders].map((r) => r.id).filter((id): id is number => id != null));
+  return active.filter((id) => wanted.has(id));
+}
+
 /** Il Master (o i Master) */
 export async function masterIds(db: DB): Promise<number[]> {
   const rows = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.role, "master"));

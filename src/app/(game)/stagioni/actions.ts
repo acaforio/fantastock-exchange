@@ -9,6 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { getNow } from "@/lib/clock";
 import { getOpenSeasonById, getSessions } from "@/lib/season";
 import { SEASON_COOKIE } from "@/lib/game-context";
+import { internalPath } from "@/lib/internal-path";
 import { getTranslations } from "@/i18n/server";
 
 export type EntryResult = { ok?: boolean; error?: string; message?: string } | undefined;
@@ -65,7 +66,7 @@ export async function goToSeason(seasonId: number, path: string) {
   await requireUser();
   await rememberSeason(seasonId);
   revalidatePath("/", "layout");
-  redirect(path.startsWith("/") && !path.startsWith("//") ? path : "/");
+  redirect(internalPath(path));
 }
 
 async function rememberSeason(seasonId: number) {

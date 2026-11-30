@@ -136,12 +136,14 @@ export async function runEngine(opts: EngineOptions): Promise<EngineReport> {
       return report;
     }
     const parts: SeasonRun[] = [];
+    // ogni titolo si chiede a Yahoo una volta sola per esecuzione, anche se è in più stagioni
+    const fetched: Downloaded = new Map();
     for (const season of open) {
       if (open.length > 1) log(`— Stagione «${season.name}»`);
       const part = emptyReport();
       // un errore in una stagione non ferma le altre (ma l'esecuzione risulta comunque in errore)
       try {
-        await runSeason(db, season, opts, part, log);
+        await runSeason(db, season, opts, part, log, fetched);
       } catch (err) {
         part.ok = false;
         Object.assign(part, say(tx("engineLog.error", { msg: (err as Error).message })));
@@ -190,7 +192,7 @@ function mergeReports(report: EngineReport, parts: SeasonRun[]) {
 }
 
 /** Il lavoro del motore su una stagione: identico per ogni stagione aperta */
-async function runSeason(db: DB, season: Season, opts: EngineOptions, report: EngineReport, log: (m: string) => void) {
+async function runSeason(db: DB, season: Season, opts: EngineOptions, report: EngineReport, log: (m: string) => void, fetched: Downloaded) {
   const { now, extra } = opts;
   const sessions = await db.select().from(schema.sessions).where(eq(schema.sessions.seasonId, season.id)).orderBy(asc(schema.sessions.number));
   const last = sessions.at(-1)!;
@@ -225,7 +227,7 @@ async function runSeason(db: DB, season: Season, opts: EngineOptions, report: En
   const priceFrom = addDays(earliestEntry, -(spikeCardsOn(season) || optionCardsOn(season) ? SPIKE_LOOKBACK_DAYS : PRICE_MARGIN_DAYS));
   // effetto cambio: anche i fixing dei cambi delle valute dei titoli (e della valuta base), scaricati come i prezzi
   const fxSyms = await fxSymbolsOf(db, season, symbols);
-  await syncPrices(db, [...symbols, ...fxSyms], priceFrom, rangeEnd, opts.fetchHistory, report, log);
+  await syncPrices(db, [...symbols, ...fxSyms], priceFrom, rangeEnd, opts.fetchHistory, report, log, fetched);
   const priceRows = await loadPriceRows(db, [...symbols, ...fxSyms], priceFrom, rangeEnd);
   // prezzi locali (scatti, chiusure vere delle Borse) e prezzi nella valuta base (tutto il resto); senza effetto cambio coincidono
   const localAt = makePriceLookup(priceRows);
@@ -361,23 +363,49 @@ const DOWNLOAD_PARALLEL = 6; // titoli scaricati insieme (online il motore ha al
  * Si riscarica sempre tutto: così i giorni che Yahoo non aveva ancora pubblicato (o ha corretto, es. dopo uno split) si sistemano da soli.
  * I prezzi inseriti a mano dal Master non vengono mai sovrascritti.
  */
-async function syncPrices(db: DB, symbols: string[], from: string, to: string, fetchHistory: FetchHistory, report: EngineReport, log: (m: string) => void) {
-  const queue = [...symbols];
+async function syncPrices(
+  db: DB,
+  symbols: string[],
+  from: string,
+  to: string,
+  fetchHistory: FetchHistory,
+  report: EngineReport,
+  log: (m: string) => void,
+  fetched: Downloaded,
+) {
+  // un titolo già scaricato in questa esecuzione per un periodo che copre quello che serve (stagioni in parallelo con titoli in comune)
+  // non si richiede di nuovo a Yahoo: i suoi prezzi sono già nel database
+  const queue = symbols.filter((symbol) => {
+    const done = fetched.get(symbol);
+    if (done && done.from <= from && done.to >= to) {
+      log(`${symbol}: già scaricato in questa esecuzione (${done.from} → ${done.to})`);
+      return false;
+    }
+    return true;
+  });
   const worker = async () => {
     for (let symbol = queue.shift(); symbol; symbol = queue.shift()) {
+      // se era già stato scaricato per un periodo più corto, si scarica il periodo unito (una richiesta sola)
+      const done = fetched.get(symbol);
+      const start = done && done.from < from ? done.from : from;
+      const end = done && done.to > to ? done.to : to;
       try {
-        const rows = await withRetry(() => fetchHistory(symbol, from, to));
+        const rows = await withRetry(() => fetchHistory(symbol, start, end));
         if (rows.length) await savePrices(db, rows);
+        fetched.set(symbol, { from: start, to: end });
         report.priceRows += rows.length;
-        log(`${symbol}: ${rows.length} chiusure (${from} → ${to})`);
+        log(`${symbol}: ${rows.length} chiusure (${start} → ${end})`);
       } catch (err) {
         report.priceErrors.push(`${symbol}: ${(err as Error).message}`);
         log(`${symbol}: ERRORE ${(err as Error).message}`);
       }
     }
   };
-  await Promise.all(Array.from({ length: Math.min(DOWNLOAD_PARALLEL, symbols.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(DOWNLOAD_PARALLEL, queue.length) }, worker));
 }
+
+/** Titoli scaricati in questa esecuzione del motore e periodo coperto (vale per tutte le stagioni aperte) */
+type Downloaded = Map<string, { from: string; to: string }>;
 
 /** Salva prezzi scaricati (senza toccare quelli inseriti a mano dal Master) */
 export async function savePrices(db: DB, rows: PriceRow[]) {

@@ -6,6 +6,7 @@ import { and, eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { requireUser } from "@/lib/auth";
 import { markRead } from "@/lib/messages";
+import { internalPath } from "@/lib/internal-path";
 
 /** Apre il messaggio: lo segna come letto e porta alla pagina collegata (solo indirizzi interni del sito) */
 export async function openMessage(formData: FormData) {
@@ -16,7 +17,7 @@ export async function openMessage(formData: FormData) {
   if (!msg) return;
   await markRead(db, user.id, [msg.id]);
   revalidatePath("/", "layout");
-  if (msg.link && msg.link.startsWith("/") && !msg.link.startsWith("//")) redirect(msg.link);
+  if (msg.link && internalPath(msg.link) === msg.link) redirect(msg.link);
 }
 
 export async function readAllMessages() {

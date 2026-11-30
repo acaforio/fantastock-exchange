@@ -18,7 +18,7 @@ import { closedReason } from "@/lib/calendar";
 import { isCardType } from "@/lib/cards-catalog";
 import type { FormState } from "@/lib/validation";
 import { forgetSeasonState } from "@/lib/engine/engine";
-import { masterIds, notify, playerIds, seasonLink } from "@/lib/messages";
+import { masterIds, notify, playerIds, seasonLink, seasonPlayerIds } from "@/lib/messages";
 import { deleteRadio } from "@/lib/radio";
 import { getFormat, getTranslations } from "@/i18n/server";
 import { asTr } from "@/i18n/tr";
@@ -293,7 +293,8 @@ export async function updateSeason(_prev: FormState, formData: FormData): Promis
       link: seasonLink(season.id, "/portafoglio"),
     });
   }
-  await notify(db, (await playerIds(db)).filter((id) => id !== user.id), {
+  // solo a chi partecipa (scelta dell'utente del 30/11: a tutti, a ogni modifica, diventava un modo di riempire la campanella)
+  await notify(db, (await seasonPlayerIds(db, season)).filter((id) => id !== user.id), {
     kind: "stagione",
     seasonId: season.id,
     text: txt("notices.rulesUpdated", {

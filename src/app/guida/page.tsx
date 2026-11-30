@@ -445,7 +445,7 @@ export default async function GuidePage() {
                 Lo stato di ognuno (Ordinary o Privilege) è scritto nel suo Profilo.
               </p>
               <p>
-                I parametri di una stagione si possono <b>cambiare fino alla scadenza del 1° portafoglio</b> (per esempio date e durata): tutti ricevono un messaggio e il
+                I parametri di una stagione si possono <b>cambiare fino alla scadenza del 1° portafoglio</b> (per esempio date e durata): chi partecipa riceve un messaggio e il
                 Regolamento si aggiorna. Iscrizioni, rose dei clan e portafogli già registrati restano; solo se il tuo portafoglio non rispetta più le regole nuove (per
                 esempio cambia il numero di azioni) viene annullato e ricevi un messaggio per rifarlo in tempo. Dopo la scadenza i parametri non cambiano più.
               </p>

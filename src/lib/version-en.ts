@@ -4,6 +4,15 @@
 import type { Release } from "./version";
 
 export const RELEASES_EN: Record<string, Pick<Release, "title" | "items">> = {
+  "3.2.1": {
+    title: "More security, fewer pointless messages",
+    items: [
+      "🔒 If you change your password (from your Profile, with your security question or with a reset by the Master), sessions opened with the old password on other phones or computers are closed automatically.",
+      "The site's links (messages, season tabs) always lead only to FantaStock pages.",
+      "When a season's organizer changes its settings, the «Rules updated» message now goes only to those taking part in that season, not to everyone.",
+      "The engine asks for each stock's prices only once even when the stock is in several seasons, and some libraries were updated with the latest security fixes. No change to the results.",
+    ],
+  },
   "3.2": {
     title: "Everyone can organize a season",
     items: [

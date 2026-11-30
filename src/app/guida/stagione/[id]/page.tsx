@@ -328,7 +328,7 @@ export default async function SeasonRulebookPage({ params }: PageProps<"/guida/s
               arena={arena ? { quorumPct: season.arenaQuorumPct, visiblePct: season.arenaVisiblePct } : null}
               organizer={organizer}
             />
-            <Tip>I parametri si cambiano solo fino alla scadenza del 1° portafoglio (tutti ricevono un messaggio); dopo, solo i benchmark, fino all&apos;acquisto della 1ª sessione.</Tip>
+            <Tip>I parametri si cambiano solo fino alla scadenza del 1° portafoglio (chi partecipa riceve un messaggio); dopo, solo i benchmark, fino all&apos;acquisto della 1ª sessione.</Tip>
           </Section>
         </div>
         </>

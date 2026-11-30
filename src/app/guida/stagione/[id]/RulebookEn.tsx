@@ -278,7 +278,7 @@ export function RulebookEn(r: RulebookProps) {
             organizer={r.organizer}
             locale="en"
           />
-          <Tip>The settings can be changed only until the 1st portfolio deadline (everyone gets a message); after that only the benchmarks, until round 1 is bought.</Tip>
+          <Tip>The settings can be changed only until the 1st portfolio deadline (everyone taking part gets a message); after that only the benchmarks, until round 1 is bought.</Tip>
         </Section>
       </div>
     </>

@@ -3,17 +3,20 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
-import { readSessionUserId } from "./session";
+import { readSession } from "./session";
+import { passwordVersion } from "./password-version";
 
 export type CurrentUser = typeof schema.users.$inferSelect;
 
 // Utente collegato (una sola lettura dal database per richiesta)
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
-  const uid = await readSessionUserId();
-  if (!uid) return null;
+  const session = await readSession();
+  if (!session) return null;
   const db = await getDb();
-  const [user] = await db.select().from(schema.users).where(eq(schema.users.id, uid));
+  const [user] = await db.select().from(schema.users).where(eq(schema.users.id, session.uid));
   if (!user || user.blocked) return null;
+  // password cambiata dopo l'accesso: il biglietto vecchio non vale più (i biglietti nati prima della 3.3 non hanno la versione)
+  if (session.pv && session.pv !== passwordVersion(user.passwordHash)) return null;
   return user;
 });
 

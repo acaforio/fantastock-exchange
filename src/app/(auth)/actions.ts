@@ -63,12 +63,13 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
   const chosenLocale = isLocale(cookieLocale) ? cookieLocale : settings.enabled ? await getLocale() : null;
   // Il primo giocatore registrato diventa il Master
   const [{ n }] = await db.select({ n: count() }).from(schema.users);
+  const passwordHash = await bcrypt.hash(password, 10);
   const [user] = await db
     .insert(schema.users)
     .values({
       nickname,
       nicknameLower,
-      passwordHash: await bcrypt.hash(password, 10),
+      passwordHash,
       avatar,
       role: n === 0 ? "master" : "player",
       // dalla 3.2 ogni giocatore nasce «Privilege» (può creare stagioni): il Master glielo può togliere
@@ -82,7 +83,7 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
   // il sito è pubblico: il Master sa chi si è iscritto (e può togliergli il Privilege, bloccarlo o eliminarlo)
   if (n > 0) await notify(db, await masterIds(db), { kind: "account", text: tx("notices.newPlayer", { nick: nickname }), link: "/master/giocatori" });
 
-  await createSession(user.id);
+  await createSession(user.id, passwordHash);
   redirect("/");
 }
 
@@ -122,7 +123,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   if (user.failedLogins > 0 || user.loginLockedUntil)
     await db.update(schema.users).set({ failedLogins: 0, loginLockedUntil: null }).where(eq(schema.users.id, user.id));
 
-  await createSession(user.id);
+  await createSession(user.id, user.passwordHash);
   redirect(user.mustChangePassword ? "/cambia-password" : "/");
 }
 
@@ -142,10 +143,10 @@ export async function changePassword(_prev: FormState, formData: FormData): Prom
     return { error: t("errors.wrongCurrentPassword") };
   }
   const db = await getDb();
-  await db
-    .update(schema.users)
-    .set({ passwordHash: await bcrypt.hash(parsed.data, 10), mustChangePassword: false })
-    .where(eq(schema.users.id, user.id));
+  const passwordHash = await bcrypt.hash(parsed.data, 10);
+  await db.update(schema.users).set({ passwordHash, mustChangePassword: false }).where(eq(schema.users.id, user.id));
+  // biglietto nuovo per chi ha cambiato la password; quelli aperti altrove (con la password vecchia) non valgono più
+  await createSession(user.id, passwordHash);
   redirect("/");
 }
 
@@ -202,10 +203,11 @@ export async function recoverPassword(_prev: RecoveryState, formData: FormData):
     return { error: t("errors.wrongAnswer"), ...keep };
   }
 
+  const passwordHash = await bcrypt.hash(parsed.data, 10);
   await db
     .update(schema.users)
     .set({
-      passwordHash: await bcrypt.hash(parsed.data, 10),
+      passwordHash,
       mustChangePassword: false,
       failedLogins: 0,
       loginLockedUntil: null,
@@ -221,6 +223,6 @@ export async function recoverPassword(_prev: RecoveryState, formData: FormData):
   });
   await notify(db, [user.id], { kind: "account", text: tx("notices.passwordChangedSelf"), link: "/profilo" });
 
-  await createSession(user.id);
+  await createSession(user.id, passwordHash);
   redirect("/");
 }

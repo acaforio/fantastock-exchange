@@ -12,6 +12,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "3.2.1",
+    date: "2026-11-30",
+    title: "Più sicurezza, meno messaggi inutili",
+    kind: "fix",
+    items: [
+      "🔒 Se cambi la password (dal Profilo, con la domanda segreta o con il reset del Master), gli accessi aperti con la password vecchia su altri telefoni o computer si chiudono da soli.",
+      "I collegamenti del sito (messaggi, schede delle stagioni) portano sempre e solo a pagine di FantaStock.",
+      "Quando chi organizza una stagione ne cambia i parametri, il messaggio «Regole aggiornate» arriva solo a chi partecipa a quella stagione, non più a tutti.",
+      "Il motore chiede i prezzi di ogni titolo una volta sola anche se il titolo è in più stagioni, e alcune librerie sono state aggiornate con le ultime correzioni di sicurezza. Nessun cambiamento nei risultati.",
+    ],
+  },
+  {
     version: "3.2",
     date: "2026-11-29",
     title: "Tutti possono organizzare una stagione",
