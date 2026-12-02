@@ -561,6 +561,15 @@ export default async function GuidePage() {
                 Apple per i ribilanciamenti successivi.
               </Example>
 
+              <Sub>Il Report sessione per sessione</Sub>
+              <p>
+                Nella pagina di ogni giocatore, sotto il Registro, c&apos;è il <b>report di tutte le sue sessioni</b>: per ogni titolo prezzo d&apos;acquisto e ultimo
+                prezzo, variazione (con l&apos;effetto cambio, se la stagione lo prevede), guadagno e <b>contributo</b> al risultato della sessione, più il giorno per
+                giorno. I valori sono <b>con le carte</b>, come la colonna SSTD: la somma dei contributi è il rendimento della sessione. In alto il risultato da inizio
+                stagione, che è il prodotto dei rendimenti delle sessioni. Per gli altri giocatori valgono le stesse regole del Registro (solo sessioni partite;
+                nell&apos;Arena solo i compagni di clan).
+              </p>
+
               <Sub>📊 I benchmark: hai battuto i grandi?</Sub>
               <p>
                 Il Master può mettere in confronto alcuni <b>benchmark</b>: un indice (es. l&apos;S&amp;P 500), un ETF, le azioni preferite di grandi investitori

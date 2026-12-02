@@ -14,6 +14,8 @@ import { CardMarks, RealReturnNote } from "@/components/CardMarks";
 import { ReturnLegend } from "@/components/ReturnLegend";
 import { RebalanceLog } from "@/components/RebalanceLog";
 import { getRebalanceLog } from "@/lib/rebalance";
+import { SessionReport } from "@/components/SessionReport";
+import { getSessionReport } from "@/lib/session-report-data";
 import { getLiveInfo } from "@/lib/live";
 import { ManualMark, ProvisionalBadge } from "@/components/ProvisionalBadge";
 import { getSeasonSeries, getSeasonStandings, getSessionStandings, sortByPerformance, sortByReward } from "@/lib/standings";
@@ -74,6 +76,8 @@ export default async function PlayerPage(props: PageProps<"/giocatore/[nick]">) 
     season && player.role !== "master" && portfolio && portfolio.status !== "draft"
       ? await getRebalanceLog(player.id, season, sessions, upTo, extra, canSee)
       : null;
+  // report sessione per sessione: stesse regole di visibilità del registro
+  const report = season && player.role !== "master" ? await getSessionReport(player.id, season, sessions, upTo, extra, canSee) : null;
 
   // statistiche di stagione e storico sessioni
   const live = season && racing ? await getSessionStandings(season, racing, upTo, { live: true }) : [];
@@ -278,6 +282,8 @@ export default async function PlayerPage(props: PageProps<"/giocatore/[nick]">) 
       )}
 
       {rebalances && <RebalanceLog data={rebalances} owner={isMe ? null : player.nickname} fxBase={fxBase} />}
+
+      {report && <SessionReport data={report} owner={isMe ? null : player.nickname} currency={currency} fxBase={fxBase} />}
 
       {seasonSeries && seasonPlayers.some((p) => p.userId === player.id) && (
         <section className="panel">

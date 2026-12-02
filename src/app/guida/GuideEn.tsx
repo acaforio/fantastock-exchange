@@ -460,6 +460,14 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
           following rebalancings.
         </Example>
 
+        <Sub>The round-by-round report</Sub>
+        <p>
+          On every player&apos;s page, under the Rebalancing log, there is the <b>report of all their rounds</b>: for each stock the purchase and latest price,
+          the change (with the currency effect, if the season has it), the gain and the <b>contribution</b> to the round result, plus a day-by-day view. Values
+          are <b>with cards</b>, like the SSTD column: the contributions add up to the round return. At the top, the season-to-date result, which is the round
+          returns multiplied together. For other players the same rules as the Rebalancing log apply (only rounds already started; in the Arena only clanmates).
+        </p>
+
         <Sub>📊 The benchmarks: did you beat the big names?</Sub>
         <p>
           The Master can add some <b>benchmarks</b> for comparison: an index (e.g. the S&amp;P 500), an ETF, the favourite stocks of great investors like Warren

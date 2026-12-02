@@ -12,6 +12,17 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "3.3",
+    date: "2026-12-02",
+    title: "Il report sessione per sessione",
+    kind: "feature",
+    items: [
+      "📑 Nella pagina di ogni giocatore, sotto il Registro dei ribilanciamenti, c'è il «Report sessione per sessione»: in alto il risultato da inizio stagione (i rendimenti delle sessioni moltiplicati tra loro), poi una riga per sessione da aprire con un clic.",
+      "Per ogni titolo: prezzo d'acquisto e ultimo prezzo, variazione nella valuta della Borsa, effetto cambio (se la stagione lo prevede), SSTD, valore iniziale e finale, guadagno e contributo al risultato della sessione. Ci sono anche la liquidità con i suoi interessi, le carte che toccano tutto il portafoglio (Virus, opzioni) e il giorno per giorno di ogni titolo.",
+      "I valori sono con le carte, come la colonna SSTD: la somma dei contributi è il rendimento della sessione. Per gli altri giocatori valgono le stesse regole del Registro: solo sessioni già partite e, nell'Arena, solo i compagni di clan.",
+    ],
+  },
+  {
     version: "3.2.1",
     date: "2026-11-30",
     title: "Più sicurezza, meno messaggi inutili",

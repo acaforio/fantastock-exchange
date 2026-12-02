@@ -4,6 +4,14 @@
 import type { Release } from "./version";
 
 export const RELEASES_EN: Record<string, Pick<Release, "title" | "items">> = {
+  "3.3": {
+    title: "The round-by-round report",
+    items: [
+      "📑 On every player's page, under the Rebalancing log, there is the «Round-by-round report»: at the top the season-to-date result (the round returns multiplied together), then one row per round that opens with a click.",
+      "For each stock: purchase and latest price, change in the stock exchange's currency, currency effect (if the season has it), SSTD, starting and final value, gain and contribution to the round result. Cash with its interest, the cards that affect the whole portfolio (Virus, options) and each stock's day-by-day view are there too.",
+      "Values are with cards, like the SSTD column: the contributions add up to the round return. For other players the same rules as the Rebalancing log apply: only rounds already started and, in the Arena, only clanmates.",
+    ],
+  },
   "3.2.1": {
     title: "More security, fewer pointless messages",
     items: [
