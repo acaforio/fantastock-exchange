@@ -5,6 +5,8 @@ import { eq } from "drizzle-orm";
 import { getDb, schema } from "../src/db";
 import { runEngine } from "../src/lib/engine/engine";
 import { DEFAULT_SCHEDULE, type MarketSchedule } from "../src/lib/schedule";
+import { fetchFactorStocks } from "../src/lib/engine/factor-data";
+import { prepareFactorTeam } from "../src/lib/engine/factors";
 import { fetchYahooHistory } from "../src/lib/engine/history";
 
 const db = await getDb();
@@ -16,4 +18,10 @@ const schedule: MarketSchedule = { ...DEFAULT_SCHEDULE, ...((sched?.value as Par
 const report = await runEngine({ db, now: new Date(), extra, fetchHistory: fetchYahooHistory, closeWaitHours: schedule.closeWaitHours, log: (m) => console.log(m) });
 console.log(report.message);
 if (report.priceErrors.length) console.warn("Errori prezzi:", report.priceErrors.join(" | "));
+// riserva della sveglia: composizioni del Factor Team per la prossima scadenza, solo se è il momento e non sono già pronte
+try {
+  await prepareFactorTeam({ db, now: new Date(), extra, fetchStocks: fetchFactorStocks, log: (m) => console.log(m) });
+} catch (err) {
+  console.warn("Factor Team:", (err as Error).message);
+}
 process.exit(report.ok ? 0 : 1);

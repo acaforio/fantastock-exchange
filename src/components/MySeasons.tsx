@@ -108,6 +108,7 @@ export async function MySeasons({ user }: { user: CurrentUser }) {
                 spikeSigma={season.spikeSigma}
                 spikeMinPct={season.spikeMinPct}
                 benchmarks={benchNames[i]}
+                factorTeam={season.factorTeam}
                 minMarketCap={season.minMarketCap}
                 options={season}
                 fairTiming={season.fairTiming}

@@ -1,3 +1,5 @@
+import { FactorProfileCards } from "@/components/guide/FactorProfiles";
+import { OpenOnHash } from "@/components/guide/OpenOnHash";
 import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
@@ -55,6 +57,7 @@ const DEFAULTS: GuideParams = {
   cashRatePct: 0,
   fxEnabled: false,
   baseCurrency: "USD",
+  factorTeam: "off",
 };
 
 const TOC = [
@@ -427,6 +430,7 @@ export default async function GuidePage() {
                     ["Carte", `quali delle ${CARD_TYPES.length} attivare, con i valori di Paracadute, scatti e opzioni`],
                     ["Regole speciali", "Prezzi senza vantaggio, Liquidità remunerata, Effetto cambio (valuta base), Capitalizzazione minima"],
                     ["Benchmark", "i portafogli di confronto (indici, ETF, grandi investitori)"],
+                    ["Factor Team", "dieci portafogli fuori gara, uno per strategia: spento, Buy & hold o Ribilancia"],
                     ["Modalità", "stagione classica o Take Profit Arena (a clan, capitolo 10)"],
                     ["Stagione di prova", "per provare il gioco: resta nell'Albo d'oro con l'etichetta «prova»"],
                   ] as const
@@ -577,6 +581,23 @@ export default async function GuidePage() {
                 corsivo; nei grafici sono linee avorio tratteggiate, nascoste all&apos;inizio (pulsante «Benchmark»). Sono <b>fuori gara</b>: niente premi, niente
                 carte, non tolgono posizioni a nessuno. Si comprano con la 1ª sessione e restano fermi fino a fine stagione.
               </p>
+
+              <div id="factor-team" className="scroll-mt-28 space-y-4">
+                <Sub>🧭 Il Factor Team: dieci strategie, dieci caratteri</Sub>
+                <p>
+                  Chi organizza la stagione può accendere il <b>Factor Team</b>: dieci portafogli fuori gara, uno per strategia, con lo stesso numero di azioni dei
+                  giocatori. Scelgono i titoli da soli, con una regola fissa. In modalità <b>Buy &amp; hold</b> comprano con la 1ª sessione e restano fermi; in
+                  modalità <b>Ribilancia</b> a ogni scadenza vendono e ricomprano, alle stesse chiusure dei giocatori. Decidono la notte prima, quindi senza sapere
+                  nulla più di te.
+                </p>
+                <p>
+                  In classifica compaiono con il pulsante «Factor Team». I loro portafogli si vedono dopo l&apos;acquisto di ogni sessione, con chi entra, chi esce e
+                  perché. Se i dati di mercato mancano alla partenza, il fattore entra alla scadenza successiva con il capitale iniziale, e una nota lo dice. Tocca
+                  un nome per conoscerlo.
+                </p>
+                <OpenOnHash />
+                <FactorProfileCards locale="it" />
+              </div>
 
               <Sub>
                 <FundIcon size={22} /> Il Fondo della stagione: tutti noi insieme

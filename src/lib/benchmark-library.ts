@@ -49,7 +49,7 @@ export async function getSeasonBenchmarks(seasonId: number): Promise<SeasonBench
 /** Nomi dei benchmark scelti per una stagione (prima dell'acquisto: dalla libreria; dopo: le foto congelate) */
 export async function getSeasonBenchmarkNames(season: { id: number; benchmarkIds: number[] }): Promise<string[]> {
   if (!season.benchmarkIds?.length) return []; // nessuna lettura in più per le stagioni senza benchmark
-  const frozen = await getSeasonBenchmarks(season.id);
+  const frozen = (await getSeasonBenchmarks(season.id)).filter((b) => !b.factorKey); // il Factor Team si racconta a parte
   if (frozen.length) return frozen.map((b) => b.name);
   const db = await getDb();
   const rows = await db.select({ id: schema.benchmarks.id, name: schema.benchmarks.name }).from(schema.benchmarks).where(inArray(schema.benchmarks.id, season.benchmarkIds));

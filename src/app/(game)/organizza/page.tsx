@@ -5,6 +5,8 @@ import { requireSeasonCreator } from "@/lib/auth";
 import { getNow, getTodayNY } from "@/lib/clock";
 import { getExtraClosedDays } from "@/lib/settings";
 import { addDays, onOrAfter } from "@/lib/calendar";
+import { getLocale } from "@/i18n/server";
+import { FactorShortList } from "@/components/guide/FactorProfiles";
 import { getBenchmarkLibrary } from "@/lib/benchmark-library";
 import { SeasonWizard, type WizardBenchmark } from "../master/SeasonWizard";
 import { SeasonRowList, seasonRow } from "../master/season-row";
@@ -69,7 +71,7 @@ export default async function OrganizePage(props: PageProps<"/organizza">) {
           {t("newSeason")}
         </summary>
         <div className="border-t border-line p-1">
-          <SeasonWizard today={today} extra={extra} suggestedStart={suggestedStart} benchmarks={benchmarks} />
+          <SeasonWizard today={today} extra={extra} suggestedStart={suggestedStart} benchmarks={benchmarks} factorList={<FactorShortList locale={await getLocale()} newTab />} />
         </div>
       </details>
 

@@ -320,6 +320,7 @@ export function ParamsGridEn({
     ["No-Edge Pricing", p.fairTiming ? "active" : "not active"],
     ["Interest-bearing cash", p.cashMaxPct > 0 ? `up to ${pct(p.cashMaxPct)}% · ${pct(p.cashRatePct)}% a year` : "not allowed"],
     ["Currency effect", p.fxEnabled ? `yes · base currency ${moneyCurrency(p)}` : "no"],
+    ...(arena ? [] : ([["Factor Team", p.factorTeam === "hold" ? "on · Buy & hold" : p.factorTeam === "rebalance" ? "on · Rebalance" : "off"]] as [string, string][])),
     ["Minimum market cap", p.minMarketCap > 0 ? `at least ${cap(p.minMarketCap)}` : "no limit"],
   ];
   return (

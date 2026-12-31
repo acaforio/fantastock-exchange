@@ -3,6 +3,7 @@ import { cardTexts, optionRule, parachuteRule, spikeRule } from "@/lib/card-text
 import type { OptionParams } from "@/lib/options";
 import type { ReactNode } from "react";
 import { getFormat, getTranslations } from "@/i18n/server";
+import Link from "@/components/Link";
 import { FundIcon } from "@/components/FundPanel";
 import { fmtUsdCap } from "@/lib/market-cap-rules";
 import { fairTimingRule } from "@/lib/fair-timing";
@@ -20,6 +21,7 @@ type Props = {
   spikeSigma?: number;
   spikeMinPct?: number;
   benchmarks?: string[]; // nomi dei benchmark di confronto della stagione
+  factorTeam?: string; // Factor Team: off, hold o rebalance
   minMarketCap?: number; // capitalizzazione minima delle azioni in dollari (0 = nessun limite)
   options?: OptionParams & { numSessions: number }; // parametri delle opzioni (Airbag e Autostop)
   fairTiming?: boolean; // «Prezzi senza vantaggio»: blocco per Borsa, carte dalla prima chiusura dopo la giocata
@@ -41,6 +43,7 @@ export async function SeasonRules({
   spikeSigma = 3,
   spikeMinPct = 10,
   benchmarks = [],
+  factorTeam = "off",
   minMarketCap = 0,
   options,
   fairTiming = false,
@@ -65,6 +68,18 @@ export async function SeasonRules({
       {benchmarks.length > 0 && (
         <p className="mt-1 text-sm text-muted">
           {t.rich("benchmarks", { list: benchmarks.join(", "), b })}
+        </p>
+      )}
+      {(factorTeam === "hold" || factorTeam === "rebalance") && !arena && (
+        <p className="mt-1 text-sm text-muted">
+          {t.rich(factorTeam === "hold" ? "factorsHold" : "factorsRebalance", {
+            b,
+            link: (c) => (
+              <Link href="/guida#factor-team" className="text-cyan hover:underline">
+                {c}
+              </Link>
+            ),
+          })}
         </p>
       )}
       {fxBase && (

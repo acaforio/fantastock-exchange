@@ -4,6 +4,23 @@
 import type { Release } from "./version";
 
 export const RELEASES_EN: Record<string, Pick<Release, "title" | "items">> = {
+  "3.4": {
+    title: "The Factor Team",
+    items: [
+      "🧭 Meet the Factor Team: ten portfolios outside the competition, one per strategy (Value Guy, Momentum Guy, Quant Guy…). Whoever organizes a new season can switch it on until the 1st portfolio deadline, in Buy & hold or Rebalance mode. They pick their own stocks and buy at the same closing prices as the players: no prizes or cards, and nobody loses a place.",
+      "In the standings and the chart they appear with the «Factor Team» button; the Dashboard tells you how many you are beating. The name opens the factor's page: a profile with references to the studies, the portfolio of every round, who comes in, who goes out and why.",
+      "If a factor's market data is missing at the start, a note says so and explains when it will join the race.",
+      "📖 The Guide introduces the ten characters, one card each.",
+      "In new seasons a stock split no longer distorts the benchmarks' values. Seasons already under way do not change.",
+    ],
+  },
+  "3.3.1": {
+    title: "Stock exchange calendars for 2027",
+    items: [
+      "🗓️ Stock exchange calendars updated: Singapore now has its 2027 holidays, so its stocks stay playable in seasons with «No-Edge Pricing» after 31 December too.",
+      "Some missing holidays were also added for Indonesia and South Korea, and Saudi Arabia's calendar was extended. No change to the results of seasons already played.",
+    ],
+  },
   "3.3": {
     title: "The round-by-round report",
     items: [

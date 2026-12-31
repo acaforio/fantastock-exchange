@@ -155,6 +155,13 @@
       "when": 1795982747387,
       "tag": "0021_privilege_per_tutti",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1798725900845,
+      "tag": "0022_factor_team",
+      "breakpoints": true
     }
   ]
 }

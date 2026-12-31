@@ -12,6 +12,7 @@ import { asTr } from "@/i18n/tr";
 import { MIN_OPTION_SESSIONS } from "@/lib/options";
 import type { BenchmarkKind } from "@/lib/benchmarks";
 import { BenchmarkBadge } from "@/components/BenchmarkBadge";
+import { FACTOR_MODES, isFactorMode, type FactorMode } from "@/lib/factor-catalog";
 import { fmtUsdCap } from "@/lib/market-cap-rules";
 import { DEFAULT_QUORUM_PCT, DEFAULT_VISIBLE_PCT, quorumTable } from "@/lib/arena";
 
@@ -22,6 +23,8 @@ type Props = {
   suggestedStart: string;
   simulatedNow?: string | null;
   benchmarks?: WizardBenchmark[];
+  /** Identikit brevi del Factor Team (scritti dal server) */
+  factorList?: React.ReactNode;
   /** Modifica di una stagione non ancora partita: valori di partenza presi dalla stagione */
   initial?: Season;
   /** Modifica: ci sono già iscritti, la modalità (Classica o Arena) resta quella */
@@ -40,7 +43,7 @@ function Field({ label, hint, children }: { label: string; hint?: React.ReactNod
   );
 }
 
-export function SeasonWizard({ today, extra, suggestedStart, simulatedNow = null, benchmarks = [], initial, modeLocked = false, draftCount = 0 }: Props) {
+export function SeasonWizard({ today, extra, suggestedStart, simulatedNow = null, benchmarks = [], factorList, initial, modeLocked = false, draftCount = 0 }: Props) {
   const s = initial;
   const [state, action, pending] = useActionState(s ? updateSeason : createSeason, undefined);
   const cardInfo = asTr(useTranslations("cardInfo"));
@@ -88,6 +91,7 @@ export function SeasonWizard({ today, extra, suggestedStart, simulatedNow = null
   const [rewards, setRewards] = useState<number[]>(s && !isArena ? s.rewards : DEFAULT_REWARDS);
   const [cards, setCards] = useState<string[]>(s && !isArena ? s.enabledCards : [...CARD_TYPES]);
   const [benchIds, setBenchIds] = useState<number[]>(s?.benchmarkIds ?? []);
+  const [factorTeam, setFactorTeam] = useState<FactorMode>(isFactorMode(s?.factorTeam) ? s.factorTeam : "off");
   // Take Profit Arena: gareggiano i Fondi dei Clan, solo performance (niente premi, Toro del giorno e carte)
   const [arena, setArena] = useState(isArena);
   const [arenaQuorumPct, setArenaQuorumPct] = useState(s?.arenaQuorumPct ?? DEFAULT_QUORUM_PCT);
@@ -464,6 +468,30 @@ export function SeasonWizard({ today, extra, suggestedStart, simulatedNow = null
             </div>
           )}
         </div>
+
+        {!arena && (
+          <div role="radiogroup" aria-label="Factor Team">
+            <span className="label">Factor Team</span>
+            <p className="mb-3 text-sm text-muted">{t("factorsText")}</p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {FACTOR_MODES.map((m) => (
+                <label key={m} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${factorTeam === m ? "border-ivory/60 bg-ivory/5" : "border-line bg-bg/40 opacity-70"}`}>
+                  <input type="radio" name="factorTeam" value={m} checked={factorTeam === m} onChange={() => setFactorTeam(m)} className="mt-1 h-4 w-4 accent-[var(--color-gold)]" />
+                  <span className="min-w-0">
+                    <b className="text-ivory">{t(`factorMode.${m}`)}</b>
+                    <span className="block text-xs text-muted">{t(`factorModeText.${m}`)}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+            {factorList && (
+              <details className="mt-3 border border-line p-3">
+                <summary className="cursor-pointer text-sm text-gold">{t("factorsWho")}</summary>
+                <div className="mt-3">{factorList}</div>
+              </details>
+            )}
+          </div>
+        )}
 
         <label className="flex items-start gap-3 rounded-lg border border-line bg-bg/50 p-3">
           <input type="checkbox" name="fairTiming" checked={f.fairTiming} onChange={set("fairTiming")} className="mt-1 h-5 w-5 accent-[var(--color-gold)]" />

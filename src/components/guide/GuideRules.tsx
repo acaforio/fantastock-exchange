@@ -49,6 +49,7 @@ export type GuideParams = Pick<
   | "cashRatePct"
   | "fxEnabled"
   | "baseCurrency"
+  | "factorTeam"
 >;
 
 /** "general" = Guida generale (regole come opzioni del Master); "season" = Regolamento di una stagione (valori veri) */
@@ -429,6 +430,7 @@ export function ParamsGrid({
     ["Prezzi senza vantaggio", p.fairTiming ? "attivi" : "non attivi"],
     ["Liquidità remunerata", p.cashMaxPct > 0 ? `fino al ${pct(p.cashMaxPct)}% · ${pct(p.cashRatePct)}% annuo` : "non ammessa"],
     ["Effetto cambio", p.fxEnabled ? `sì · valuta base ${moneyCurrency(p)}` : "no"],
+    ...(arena ? [] : ([["Factor Team", p.factorTeam === "hold" ? "attivo · Buy & hold" : p.factorTeam === "rebalance" ? "attivo · Ribilancia" : "non attivo"]] as [string, string][])),
     ["Capitalizzazione minima", p.minMarketCap > 0 ? `almeno ${fmtUsdCap(p.minMarketCap)}` : "nessun limite"],
   ];
   return (

@@ -12,6 +12,29 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "3.4",
+    date: "2026-12-31",
+    title: "Il Factor Team",
+    kind: "feature",
+    items: [
+      "🧭 Arriva il Factor Team: dieci portafogli fuori gara, uno per strategia (Value Guy, Momentum Guy, Quant Guy…). Chi organizza una stagione nuova può accenderlo fino alla scadenza del 1° portafoglio, in modalità Buy & hold o Ribilancia. Scelgono i titoli da soli e comprano alle stesse chiusure dei giocatori: niente premi né carte, e nessuno perde posizioni.",
+      "Nelle classifiche e nel grafico compaiono con il pulsante «Factor Team»; in Dashboard leggi quanti ne stai battendo. Il nome apre la pagina del fattore: identikit con i riferimenti agli studi, portafoglio di ogni sessione, chi entra, chi esce e perché.",
+      "Se alla partenza mancano i dati di mercato di un fattore, una nota lo dice e spiega quando entrerà in gara.",
+      "📖 In Guida ci sono i dieci personaggi, uno per scheda.",
+      "Nelle stagioni nuove un frazionamento delle azioni non falsa più i valori dei benchmark. Le stagioni già partite non cambiano.",
+    ],
+  },
+  {
+    version: "3.3.1",
+    date: "2026-12-04",
+    title: "Calendari delle Borse per il 2027",
+    kind: "fix",
+    items: [
+      "🗓️ Calendari delle Borse aggiornati: Singapore ha ora le festività del 2027, così i suoi titoli restano giocabili nelle stagioni con «Prezzi senza vantaggio» anche dopo il 31 dicembre.",
+      "Aggiunte anche alcune festività che mancavano per l'Indonesia e la Corea del Sud, e allungato il calendario dell'Arabia Saudita. Nessun cambiamento nei risultati delle stagioni già giocate.",
+    ],
+  },
+  {
     version: "3.3",
     date: "2026-12-02",
     title: "Il report sessione per sessione",

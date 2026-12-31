@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from "recharts";
 import { useFormat, useLocale, useTranslations } from "@/i18n/client";
 import { LOCALE_INFO } from "@/i18n/locales";
+import Link from "@/components/Link";
 import { FUND_ICON, FundIcon } from "@/components/FundIcon";
 import { BENCH, CHART, SERIES, SERIES_OTHER } from "@/lib/chart-colors";
 
@@ -26,7 +27,7 @@ const END_LABEL_CHARS = 13;
 const endLabel = (name: string) => (name.length > END_LABEL_CHARS ? `${name.slice(0, END_LABEL_CHARS - 1).trimEnd()}…` : name);
 
 export type RacePlayer = { userId: number; nickname: string; points: { date: string; cum: number }[] };
-export type RaceBenchmark = { id: number; name: string; points: { date: string; cum: number }[] };
+export type RaceBenchmark = { id: number; name: string; factor?: boolean; points: { date: string; cum: number }[] };
 
 type Props = {
   players: RacePlayer[];
@@ -61,7 +62,14 @@ export function RaceChart({ players, meId, initialSelected, markers = [], benchm
   const dayFmt = new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", timeZone: "UTC" });
   const fmtDay = (d: string) => dayFmt.format(new Date(`${d}T00:00:00Z`));
   const [benchVisible, setBenchVisible] = useState(false);
-  const benches = benchVisible ? benchmarks : [];
+  const library = benchmarks.filter((b) => !b.factor);
+  // Factor Team: linee tenui, una alla volta in evidenza (all'apertura quella che va meglio)
+  const factors = benchmarks.filter((b) => b.factor);
+  const [factorsOn, setFactorsOn] = useState(false);
+  const [factorId, setFactorId] = useState<number | null>(() => [...factors].sort((a, b) => (b.points.at(-1)?.cum ?? 0) - (a.points.at(-1)?.cum ?? 0))[0]?.id ?? null);
+  const factor = factorsOn ? (factors.find((b) => b.id === factorId) ?? null) : null;
+  const paleFactors = factorsOn ? factors.filter((b) => b.id !== factorId) : [];
+  const benches = [...(benchVisible ? library : []), ...(factor ? [factor] : [])];
   const [fundOn, setFundOn] = useState(true);
   const fundShown = fundOn ? fund : null;
   const mePlays = meId !== null && players.some((p) => p.userId === meId);
@@ -113,7 +121,7 @@ export function RaceChart({ players, meId, initialSelected, markers = [], benchm
   const lastRow = data.at(-1)!;
 
   // Scala verticale fissata da noi, così possiamo distanziare le etichette a fine linea (minimo 13 px)
-  const values = [...players, ...benches, ...(fundShown ? [fundShown] : [])].flatMap((p) => p.points.map((x) => x.cum)).concat(0);
+  const values = [...players, ...benches, ...paleFactors, ...(fundShown ? [fundShown] : [])].flatMap((p) => p.points.map((x) => x.cum)).concat(0);
   const lo = Math.min(...values);
   const hi = Math.max(...values);
   // estremi "tondi" (multipli di 0,5% / 1% / 5% / 10% a seconda dell'escursione)
@@ -176,7 +184,7 @@ export function RaceChart({ players, meId, initialSelected, markers = [], benchm
             </button>
           </>
         )}
-        {benchmarks.length > 0 && (
+        {library.length > 0 && (
           <>
             <span className="mx-1 self-center text-line">|</span>
             <button
@@ -189,11 +197,48 @@ export function RaceChart({ players, meId, initialSelected, markers = [], benchm
               <svg width="16" height="6" aria-hidden>
                 <line x1="0" y1="3" x2="16" y2="3" stroke={benchVisible ? BENCH : OTHER} strokeWidth="2" strokeDasharray="4 3" />
               </svg>
-              {t("benchLabel", { list: benchVisible ? benchmarks.map((b) => b.name).join(", ") : t("benchHidden") })}
+              {t("benchLabel", { list: benchVisible ? library.map((b) => b.name).join(", ") : t("benchHidden") })}
+            </button>
+          </>
+        )}
+        {factors.length > 0 && (
+          <>
+            <span className="mx-1 self-center text-line">|</span>
+            <button
+              type="button"
+              onClick={() => setFactorsOn(!factorsOn)}
+              aria-pressed={factorsOn}
+              className={`flex items-center gap-1.5 rounded-full border border-dashed px-2.5 py-1 text-xs transition ${factorsOn ? "border-ivory/60 text-ivory" : "border-line/60 text-muted hover:text-ink"}`}
+              title={factorsOn ? t("factorsHide") : t("factorsShow")}
+            >
+              Factor Team
             </button>
           </>
         )}
       </div>
+
+      {factorsOn && (
+        <div className="mb-3 border border-dashed border-ivory/30 p-3" role="group" aria-label="Factor Team">
+          <div className="flex flex-wrap gap-1.5">
+            {factors.map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setFactorId(b.id)}
+                aria-pressed={b.id === factorId}
+                className={`rounded-full border px-2.5 py-1 text-xs italic ${b.id === factorId ? "border-ivory/60 bg-panel-2 text-ivory" : "border-line/60 text-muted hover:text-ink"}`}
+              >
+                {b.name}
+              </button>
+            ))}
+          </div>
+          {factor && (
+            <Link href={`/benchmark/${factor.id}`} className="mt-2 inline-block text-sm text-cyan hover:underline">
+              {t("factorOpen", { name: factor.name })}
+            </Link>
+          )}
+        </div>
+      )}
 
       {players.length > 1 && (
         <div className="-mt-1 mb-3 flex gap-3 text-xs text-muted">
@@ -281,6 +326,9 @@ export function RaceChart({ players, meId, initialSelected, markers = [], benchm
                 );
               }}
             />
+            {paleFactors.map((b) => (
+              <Line key={`b${b.id}`} type="monotone" dataKey={`b${b.id}`} stroke={BENCH} strokeOpacity={0.25} strokeWidth={1} strokeDasharray={BENCH_DASH} dot={false} isAnimationActive={false} activeDot={false} />
+            ))}
             {benches.map((b) => (
               <Line
                 key={`b${b.id}`}

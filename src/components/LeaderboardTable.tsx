@@ -8,7 +8,7 @@ import { cardMarkLabel } from "@/lib/card-texts";
 import type { SessionRow } from "@/lib/standings";
 
 /** Benchmark di confronto (fuori gara) da mostrare nella tabella, al loro posto per rendimento */
-export type BenchmarkLine = { id: number; name: string; avatar: string; source: string; value: number; cumReturn: number; dailyReturn: number };
+export type BenchmarkLine = { id: number; name: string; avatar: string; source: string; factorKey?: string | null; value: number; cumReturn: number; dailyReturn: number };
 
 /**
  * Giocatori nell'ordine di classifica, con i benchmark inseriti prima del primo giocatore che fa peggio di loro
@@ -92,7 +92,7 @@ export async function LeaderboardTable({
             if (entry.kind === "benchmark") {
               const b = entry.b;
               return (
-                <tr key={`b-${b.id}`} className="bg-ivory/[0.03] outline-1 -outline-offset-1 outline-dashed outline-ivory/25" aria-label={t("benchAria", { name: b.name })}>
+                <tr key={`b-${b.id}`} data-factor-row={b.factorKey ?? undefined} className="bg-ivory/[0.03] outline-1 -outline-offset-1 outline-dashed outline-ivory/25" aria-label={t("benchAria", { name: b.name })}>
                   <td className="px-2 py-2 text-center font-display text-muted sm:px-3">·</td>
                   <td className="px-0 py-2 sm:px-1" />
                   <td className="max-w-0 px-2 py-2 sm:max-w-none sm:px-3">

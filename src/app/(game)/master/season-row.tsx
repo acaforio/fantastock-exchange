@@ -3,7 +3,9 @@ import { and, count, eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { getSessions, type Season } from "@/lib/season";
 import { getTodayNY } from "@/lib/clock";
-import { getFormat, getTranslations } from "@/i18n/server";
+import { getFormat, getLocale, getTranslations } from "@/i18n/server";
+import { factorReadiness } from "@/lib/engine/factors";
+import { FactorShortList } from "@/components/guide/FactorProfiles";
 import { addDays, marketCloseInstant, onOrAfter } from "@/lib/calendar";
 import { seasonEditable, seasonState } from "@/lib/season-state";
 import { getSeasonBenchmarkNames } from "@/lib/benchmark-library";
@@ -48,12 +50,15 @@ export async function seasonRow(season: Season, o: SeasonRowOptions) {
         extra={o.extra}
         suggestedStart={season.startDate}
         benchmarks={o.benchmarks}
+        factorList={<FactorShortList locale={await getLocale()} newTab />}
         initial={season}
         modeLocked={entries.n + clans.n > 0}
         draftCount={drafts.n}
       />
     );
   }
+  // portafogli del Factor Team per la prossima scadenza: lo vede solo il Master (quanti, non quali)
+  const factors = o.organizer ? null : await factorReadiness(db, season, o.now, o.extra);
   const summary = (
     <SeasonSummary
       season={season}
@@ -63,6 +68,7 @@ export async function seasonRow(season: Season, o: SeasonRowOptions) {
       benchmarkLibrary={o.benchmarks}
       benchmarkNames={benchmarkNames}
       editor={editor}
+      factors={factors}
       organizer={o.organizer}
       canDelete={!o.organizer || editable || season.status === "noquorum"}
       creatorName={o.creatorName}
@@ -92,7 +98,9 @@ export async function seasonRow(season: Season, o: SeasonRowOptions) {
         ? t("runEngine")
         : firstDeadline === "impossible"
           ? t("cantStart")
-          : null;
+          : factors?.late
+            ? t("factorsMissing")
+            : null;
   if (season.status !== "noquorum") return { season, line, warn, node: summary };
   // Take Profit Arena non partita per il quorum: rilancio con una nuova data (proposta: tra circa una settimana)
   const today = await getTodayNY();

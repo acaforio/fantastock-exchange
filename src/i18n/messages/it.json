@@ -210,7 +210,9 @@
     "leadingPlayers": "👤 In testa tra i giocatori",
     "youRankOf": "· Tu: <b>{rank}</b> di {total} ({pct})",
     "playersAria": "Classifica dei giocatori",
-    "playersLink": "Classifica dei giocatori →"
+    "playersLink": "Classifica dei giocatori →",
+    "factorsBeaten": "Factor Team: batti {beaten} fattori su {count}.",
+    "factorsBest": "Il migliore del Factor Team in questa sessione: <name></name> <pct></pct>"
   },
   "seasons": {
     "status": {
@@ -399,7 +401,9 @@
     "noCards": "Nessuna carta: in questa stagione si gioca \"puliti\".",
     "timingFair": "Una carta parte dalla prima chiusura della Borsa del titolo dopo la giocata e vale dal giorno di Borsa successivo fino a fine sessione",
     "timingNormal": "Una carta giocata oggi vale dal prossimo giorno di Borsa fino a fine sessione",
-    "maxPlayed": "; al massimo {max} carte attivate a sessione."
+    "maxPlayed": "; al massimo {max} carte attivate a sessione.",
+    "factorsHold": "🧭 <b>Factor Team</b>: <link>dieci strategie</link> fuori gara, comprate con la prima sessione e tenute ferme fino alla fine.",
+    "factorsRebalance": "🧭 <b>Factor Team</b>: <link>dieci strategie</link> fuori gara, che a ogni scadenza vendono e ricomprano secondo la loro regola."
   },
   "portfolioRules": {
     "lockedRemove": "{symbol} è bloccata dal Colpo di K.: non puoi toglierla (peso minimo {min, number, ::.##}%)",
@@ -641,7 +645,10 @@
     "none": "Nessuno",
     "fundShort": "Fondo",
     "roundShort": "S{n}",
-    "purchase": "acquisto"
+    "purchase": "acquisto",
+    "factorsShow": "Mostra il Factor Team nel grafico",
+    "factorsHide": "Nascondi il Factor Team dal grafico",
+    "factorOpen": "Identikit e portafoglio di {name} →"
   },
   "rebalanceLog": {
     "title": "Registro dei ribilanciamenti",
@@ -1168,7 +1175,10 @@
     "colValue": "Valore",
     "colReturn": "Rendimento",
     "running": "in corso",
-    "back": "← Classifiche"
+    "back": "← Classifiche",
+    "roundsAria": "Sessioni del portafoglio",
+    "compTextRound": "Portafoglio della sessione {n}: pesi e prezzi alla chiusura del {date}, variazione da quel giorno.",
+    "splitNote": "Uno dei titoli ha poi frazionato le azioni: i prezzi di fine sessione non sono più confrontabili."
   },
   "cardInfo": {
     "kind": {
@@ -2171,7 +2181,19 @@
     "unused": "La durata non è un multiplo della sessione: gli ultimi {n} giorni non verranno giocati. Prova {a} o {b} giorni.",
     "firstPortfolio": "Il portafoglio della sessione 1 si sceglie da subito fino alla chiusura di Borsa del {date} (ore {time} italiane). Gli acquisti avvengono al prezzo di chiusura di quel giorno.",
     "fairNote": "⚖️ Con «Prezzi senza vantaggio» il ribilanciamento delle sessioni dopo la 1ª si apre la sera prima del suo primo giorno, alla chiusura di Wall Street ({time} italiane). Nel giorno di scadenza i titoli di ogni Borsa si cambiano solo fino alla sua chiusura: d'inverno Sydney alle 6:00, Tokyo alle 7:30, Hong Kong alle 9:00, l'Europa alle 17:30 (d'estate le Borse asiatiche chiudono più tardi in ora italiana).{oneDay}",
-    "fairOneDay": " Con 1 solo giorno di ribilanciamento, per i titoli asiatici e australiani resta in pratica la sera prima e la notte."
+    "fairOneDay": " Con 1 solo giorno di ribilanciamento, per i titoli asiatici e australiani resta in pratica la sera prima e la notte.",
+    "factorsText": "Dieci portafogli fuori gara, uno per strategia, con lo stesso numero di azioni dei giocatori. Si scelgono da soli i titoli. Si può cambiare fino alla scadenza del 1° portafoglio.",
+    "factorMode": {
+      "off": "Spento",
+      "hold": "Buy & hold",
+      "rebalance": "Ribilancia"
+    },
+    "factorModeText": {
+      "off": "Nessun fattore in questa stagione.",
+      "hold": "Comprati con la 1ª sessione e tenuti fermi.",
+      "rebalance": "A ogni scadenza vendono e ricomprano, con gli stessi cambi massimi dei giocatori."
+    },
+    "factorsWho": "Chi sono i dieci fattori"
   },
   "seasonSummary": {
     "phase": {
@@ -2220,7 +2242,17 @@
     "calendar": "Calendario delle sessioni",
     "danger": "Zona pericolosa",
     "dangerText": "Eliminare la stagione cancella sessioni, portafogli e classifiche. I giocatori restano iscritti. Per cambiare i parametri prima della scadenza del 1° portafoglio usa «Modifica i parametri» qui sopra.",
-    "onlyMaster": "La stagione è partita: ora può eliminarla solo il Master."
+    "onlyMaster": "La stagione è partita: ora può eliminarla solo il Master.",
+    "factorMode": {
+      "off": "spento",
+      "hold": "Buy & hold",
+      "rebalance": "Ribilancia"
+    },
+    "factorsReady": "Portafogli pronti per la sessione {n}: {count} su {count}, preparati {at}.",
+    "factorsSoonFirst": "I portafogli della sessione {n} si preparano da soli entro un quarto d'ora circa.",
+    "factorsSoon": "I portafogli della sessione {n} si preparano da soli a partire da {from}.",
+    "factorsLateFirst": "Attenzione: per la sessione {n} sono pronti {ready} portafogli su {total}. Il sito continua a riprovare da solo. Puoi provare anche tu entro {until}, in Benchmark, con «Aggiorna portafogli». Chi non sarà pronto entrerà alla scadenza successiva.",
+    "factorsLate": "Attenzione: per la sessione {n} sono pronti {ready} portafogli su {total}. Il sito riprova da solo fino a {until}. Chi non sarà pronto terrà i titoli che ha già, oppure, se non è ancora in gara, aspetterà la scadenza successiva."
   },
   "seasonRow": {
     "noquorum": "non partita: quorum non raggiunto",
@@ -2236,7 +2268,8 @@
     "cantStart": "non può partire",
     "listAria": "Stagioni aperte",
     "listTitle": "Stagioni aperte · {n}",
-    "testTag": "prova"
+    "testTag": "prova",
+    "factorsMissing": "Factor Team non pronto"
   },
   "masterSeason": {
     "controlRoom": "Sala di controllo",
@@ -2851,6 +2884,14 @@
     "leaderAfterDelete": {
       "title": "Ora sei il Leader del clan «{clan}»",
       "body": "Il Master ha eliminato l'account di {nick}: il ruolo di Leader è passato a te, che eri nel clan da più tempo."
+    },
+    "factorsMissingFirst": {
+      "title": "«{season}»: il Factor Team non è ancora pronto",
+      "body": "Dopo tre tentativi {missing, plural, one {manca # portafoglio} other {mancano # portafogli}} su dieci, perché Yahoo non dà i dati. Il sito continua a riprovare da solo. Puoi provare anche tu con «Aggiorna portafogli». Chi non sarà pronto alla scadenza ({date}) entrerà a quella successiva."
+    },
+    "factorsMissing": {
+      "title": "«{season}»: il Factor Team non è pronto per la sessione {n}",
+      "body": "Dopo tre tentativi {missing, plural, one {manca # portafoglio} other {mancano # portafogli}}, perché Yahoo non dà i dati. Il sito continua a riprovare da solo durante la notte. Se non bastasse, chi è già in gara tiene i suoi titoli e gli altri aspettano la scadenza successiva."
     }
   },
   "news": {
@@ -3063,5 +3104,83 @@
     "error": "Errore nella foto: {msg}",
     "timeMachine": "Con la macchina del tempo attiva le foto live non hanno senso (i prezzi live sono di oggi)",
     "engine": "Motore: {msg}"
+  },
+  "masterFactors": {
+    "intro": "Dieci portafogli fuori gara, uno per strategia. Si preparano da soli la notte prima di ogni scadenza. Con questo pulsante scarichi i dati più recenti e vedi subito cosa sceglierebbero.",
+    "target": "Per quale stagione",
+    "tryOut": "Prova libera",
+    "numStocks": "Numero di azioni",
+    "refresh": "Aggiorna portafogli",
+    "working": "Aggiornamento in corso…",
+    "wait": "Scarico i dati di oltre 350 aziende: può servire un minuto.",
+    "noSeason": "Questa stagione non ha il Factor Team attivo.",
+    "badNumber": "Indica un numero di azioni da 1 a 30.",
+    "nothingToPrepare": "In questa stagione non ci sono altri portafogli da preparare: sono già comprati e restano fermi, oppure non ci sono altre sessioni.",
+    "yahooDown": "Yahoo non risponde e non ci sono dati recenti salvati. Riprova tra qualche minuto.",
+    "noteSaved": "Portafogli aggiornati e salvati. La notte prima della scadenza si rifanno comunque con i dati di quel momento.",
+    "noteStarted": "Solo anteprima: la stagione è già partita o la scadenza è troppo vicina. I portafogli in gara non cambiano.",
+    "noteTry": "Solo anteprima, con capitalizzazione minima di 1 miliardo di dollari. Nessuna stagione cambia.",
+    "coverage": "Dati aggiornati per il {pct}% delle aziende.",
+    "exits": "Esce {symbol}: {reason}"
+  },
+  "factorReasons": {
+    "cashNegative": "non genera più cassa",
+    "discountGone": "lo sconto è colmato",
+    "growthSlow": "i ricavi rallentano ({pct} in un anno)",
+    "pegHigh": "il prezzo corre più degli utili (PEG {peg})",
+    "earningsDown": "gli utili non crescono più",
+    "roeDown": "rende meno sul capitale",
+    "debtUp": "il debito è salito troppo",
+    "marginDown": "i margini si sono ristretti",
+    "dividendCut": "il dividendo si è assottigliato",
+    "payoutHigh": "distribuisce troppo: {pct}% degli utili",
+    "trendBroken": "ha perso forza nell''ultimo mese ({pct})",
+    "strengthLost": "non è più tra i titoli più forti",
+    "recovered": "si è ripreso: è vicino al massimo dell''anno",
+    "liquidityLow": "la liquidità si assottiglia",
+    "assetGapClosed": "il prezzo ha superato il doppio del patrimonio",
+    "tooExpensive": "troppo caro: {pe} volte gli utili attesi",
+    "modelOut": "è sceso nella classifica del modello",
+    "buyValue": "paga {pe} volte gli utili, cassa pari al {pct}% del valore di Borsa",
+    "buyGrowth": "ricavi {pct} in un anno",
+    "buyGarp": "crescita a prezzo ragionevole (PEG {peg})",
+    "buyQuality": "rendimento del capitale {pct}%",
+    "buyDividend": "dividendo {pct}%, coperto dalla cassa",
+    "buyMomentum": "{pct} in dodici mesi, escluso l''ultimo",
+    "buyTurnaround": "{pct} dal massimo dell''anno, con liquidità per ripartire",
+    "buySpecial": "prezzo pari a {pb} volte il patrimonio",
+    "buyQuant": "tra i migliori del modello a quattro voti",
+    "buyMegatrend": "tema: {theme}",
+    "buyNearest": "il più vicino alla regola tra quelli rimasti",
+    "theme": {
+      "ai": "intelligenza artificiale",
+      "energy": "energia",
+      "automation": "automazione",
+      "longevity": "longevità"
+    }
+  },
+  "factorTeam": {
+    "issuesAria": "Fattori non pronti alla partenza",
+    "issue": {
+      "waiting": "<names></names>: {count, plural, one {alla partenza il suo portafoglio non era pronto} other {alla partenza i loro portafogli non erano pronti}}, perché mancavano i dati di mercato. {count, plural, one {Per ora non è in gara e non compare} other {Per ora non sono in gara e non compaiono}} in classifica. {count, plural, one {Entra} other {Entrano}} alla prossima scadenza, {date} (sessione {session}), con il capitale iniziale di {capital}, se i dati saranno tornati disponibili. Per i giocatori e per gli altri fattori non cambia nulla.",
+      "out": "<names></names>: {count, plural, one {il suo portafoglio non è mai stato pronto} other {i loro portafogli non sono mai stati pronti}}, perché mancavano i dati di mercato. Non ci sono altre sessioni in cui entrare: {count, plural, one {resta} other {restano}} fuori da questa stagione. Per i giocatori e per gli altri fattori non cambia nulla.",
+      "late": "<names></names>: in gara dalla sessione {session} ({date}) con il capitale iniziale di {capital}, perché alla partenza mancavano i dati di mercato. Il rendimento di stagione parte da quel giorno, quindi non è confrontabile con chi gareggia dall''inizio. Dalla sessione {session} in poi il confronto sessione per sessione è alla pari."
+    },
+    "showRows": "Factor Team: mostra {count, plural, one {# fattore} other {# fattori}}",
+    "hideRows": "Factor Team: nascondi",
+    "profile": "Identikit",
+    "noPortfolio": "Non ha ancora un portafoglio in questa stagione.",
+    "beforeStart": "Il portafoglio si vedrà dopo l'acquisto della prima sessione, alla chiusura del {date}.",
+    "back": "← Classifiche",
+    "introRebalance": "Portafoglio fuori gara che segue una sola strategia. A ogni scadenza vende tutto e ricompra secondo la sua regola, alle stesse chiusure dei giocatori. Non vince premi né carte e non toglie posizioni a nessuno.",
+    "introHold": "Portafoglio fuori gara che segue una sola strategia. Comprato alle stesse chiusure dei giocatori e tenuto fermo fino a fine stagione. Non vince premi né carte e non toglie posizioni a nessuno.",
+    "sinceEntry": "Da quando è entrato in gara",
+    "log": "Chi entra, chi esce e perché",
+    "logRound": "Sessione {n}",
+    "logReset": "I dati di mercato non erano disponibili: ha tenuto gli stessi titoli, riportando i pesi a quelli dell''ultimo acquisto.",
+    "logHold": "Nessun cambio: il portafoglio resta fermo.",
+    "logSame": "Stessi titoli, con i pesi riportati a posto.",
+    "enters": "Entra",
+    "exits": "Esce"
   }
 }

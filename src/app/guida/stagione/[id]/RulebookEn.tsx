@@ -1,5 +1,6 @@
 // IL REGOLAMENTO DI UNA STAGIONE IN INGLESE: stesse sezioni e stessi numeri della versione italiana (page.tsx).
 // Quando cambia una regola, si aggiornano tutte e due.
+import { FactorShortList } from "@/components/guide/FactorProfiles";
 import Link from "@/components/Link";
 import { CARD_TYPES, MAX_PLAYED_PER_SESSION, type CardType } from "@/lib/cards-catalog";
 import { quorumTable } from "@/lib/arena";
@@ -254,6 +255,18 @@ export function RulebookEn(r: RulebookProps) {
           <p>
             📊 Benchmarks (out of the race): {r.benchmarks.length ? <b>{r.benchmarks.join(", ")}</b> : "none in this season"}.
           </p>
+          {p.factorTeam !== "off" && !arena && (
+            <>
+              <p>
+                🧭 <b>Factor Team</b> ({p.factorTeam === "hold" ? "Buy & hold" : "Rebalance"}): ten portfolios outside the competition, one per strategy, with {p.numStocks} stocks each.{" "}
+                {p.factorTeam === "hold"
+                  ? "They are bought with round 1, at the same closing prices as the players, and held until the end."
+                  : `At every deadline they sell and buy again at the same closing prices as the players, with at most ${p.maxChanges} changes.`}{" "}
+                The portfolios are visible after each round is bought. The name opens the profile.
+              </p>
+              <FactorShortList locale="en" />
+            </>
+          )}
           <p className="flex items-center gap-2">
             <FundIcon size={22} />
             {arena ? (

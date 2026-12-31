@@ -11,6 +11,7 @@ import { getGameContext } from "@/lib/game-context";
 import { getSeasonOverview } from "@/lib/season-overview";
 import { countReadyCards } from "@/lib/cards";
 import { CARD_TYPES, MAX_PLAYED_PER_SESSION } from "@/lib/cards-catalog";
+import { FactorShortList } from "@/components/guide/FactorProfiles";
 import { getSeasonBenchmarkNames } from "@/lib/benchmark-library";
 import { arenaDeadline, getSeasonClans } from "@/lib/clans";
 import { quorumTable } from "@/lib/arena";
@@ -305,6 +306,18 @@ export default async function SeasonRulebookPage({ params }: PageProps<"/guida/s
             <p>
               📊 Benchmark (fuori gara): {benchmarks.length ? <b>{benchmarks.join(", ")}</b> : "nessuno in questa stagione"}.
             </p>
+            {p.factorTeam !== "off" && !arena && (
+              <>
+                <p>
+                  🧭 <b>Factor Team</b> ({p.factorTeam === "hold" ? "Buy & hold" : "Ribilancia"}): dieci portafogli fuori gara, uno per strategia, con {p.numStocks} azioni ciascuno.{" "}
+                  {p.factorTeam === "hold"
+                    ? "Si comprano con la 1ª sessione, alle stesse chiusure dei giocatori, e restano fermi fino alla fine."
+                    : `A ogni scadenza vendono e ricomprano alle stesse chiusure dei giocatori, con al massimo ${p.maxChanges} cambi.`}{" "}
+                  I portafogli si vedono dopo l&apos;acquisto di ogni sessione. Il nome apre l&apos;identikit.
+                </p>
+                <FactorShortList locale="it" />
+              </>
+            )}
             <p className="flex items-center gap-2">
               <FundIcon size={22} />
               {arena ? (

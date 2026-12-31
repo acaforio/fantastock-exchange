@@ -10,6 +10,8 @@ import { DeleteSeasonForm } from "./DeleteSeasonForm";
 import { SeasonBenchmarksForm } from "./SeasonBenchmarksForm";
 import { LazyDetails } from "@/components/LazyDetails";
 import type { WizardBenchmark } from "./SeasonWizard";
+import type { FactorReadiness } from "@/lib/engine/factors";
+import { isFactorMode } from "@/lib/factor-catalog";
 
 export async function SeasonSummary({
   season,
@@ -19,6 +21,7 @@ export async function SeasonSummary({
   benchmarkLibrary = [],
   benchmarkNames = [],
   editor = null,
+  factors = null,
   organizer = false,
   canDelete = true,
   creatorName = null,
@@ -31,6 +34,8 @@ export async function SeasonSummary({
   benchmarkNames?: string[];
   /** Modulo di modifica dei parametri (solo prima della scadenza del 1° portafoglio) */
   editor?: React.ReactNode;
+  /** Solo per il Master: portafogli del Factor Team pronti per la prossima scadenza */
+  factors?: FactorReadiness | null;
   /** Pagina Organizza del giocatore «Privilege»: senza gli strumenti del Master */
   organizer?: boolean;
   canDelete?: boolean;
@@ -52,6 +57,7 @@ export async function SeasonSummary({
     [t("statPenalty"), `−${fmtNumber(season.missingPenaltyPct)}%`],
     [t("statMinCap"), season.minMarketCap > 0 ? fmtUsdCap(season.minMarketCap, locale) : t("noLimit")],
     [t("statCash"), season.cashMaxPct > 0 ? t("cashOn", { max: fmtNumber(season.cashMaxPct), rate: fmtNumber(season.cashRatePct) }) : t("cashOff")],
+    ["Factor Team", t(`factorMode.${isFactorMode(season.factorTeam) ? season.factorTeam : "off"}`)],
   ];
 
   return (
@@ -115,7 +121,7 @@ export async function SeasonSummary({
             ))}
           </dl>
           <div className="mt-4">
-            <SeasonRules rewards={season.rewards} rewardSharePct={season.rewardSharePct} dailyReward={season.dailyReward} enabledCards={season.enabledCards} parachuteDailyPct={season.parachuteDailyPct} parachuteMaxPct={season.parachuteMaxPct} spikeSigma={season.spikeSigma} spikeMinPct={season.spikeMinPct} benchmarks={benchmarkNames} minMarketCap={season.minMarketCap} options={season} fairTiming={season.fairTiming} cash={season} currency={moneyCurrency(season)} fxBase={season.fxEnabled ? moneyCurrency(season) : null} arena={season.mode === "arena" ? { quorumPct: season.arenaQuorumPct, visiblePct: season.arenaVisiblePct } : null} />
+            <SeasonRules rewards={season.rewards} rewardSharePct={season.rewardSharePct} dailyReward={season.dailyReward} enabledCards={season.enabledCards} parachuteDailyPct={season.parachuteDailyPct} parachuteMaxPct={season.parachuteMaxPct} spikeSigma={season.spikeSigma} spikeMinPct={season.spikeMinPct} benchmarks={benchmarkNames} factorTeam={season.factorTeam} minMarketCap={season.minMarketCap} options={season} fairTiming={season.fairTiming} cash={season} currency={moneyCurrency(season)} fxBase={season.fxEnabled ? moneyCurrency(season) : null} arena={season.mode === "arena" ? { quorumPct: season.arenaQuorumPct, visiblePct: season.arenaVisiblePct } : null} />
             <Link href={`/guida/stagione/${season.id}`} className="mt-2 inline-block font-display text-sm text-gold hover:underline">
               {t("rulesLink")}
             </Link>
@@ -156,6 +162,16 @@ export async function SeasonSummary({
                 : benchmarkNames.length
                   ? t("benchFrozen", { list: benchmarkNames.join(", ") })
                   : t("benchNone")}
+            </p>
+          )}
+          {factors && (
+            <p data-factor-readiness className={`mt-4 border px-3 py-2 text-sm ${factors.late ? "border-loss/50 bg-loss/10 text-ink" : "border-line text-muted"}`}>
+              <b className="text-ivory">Factor Team</b>{" "}
+              {factors.ready === factors.total
+                ? t("factorsReady", { n: factors.session, count: factors.total, at: f.fmtDateTimeRome(factors.preparedAt!) })
+                : factors.late
+                  ? t(factors.session === 1 ? "factorsLateFirst" : "factorsLate", { n: factors.session, ready: factors.ready, total: factors.total, until: f.fmtDateTimeRome(factors.until) })
+                  : t(factors.session === 1 ? "factorsSoonFirst" : "factorsSoon", { n: factors.session, from: f.fmtDateTimeRome(factors.from) })}
             </p>
           )}
         </div>

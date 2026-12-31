@@ -12,6 +12,8 @@ import {
   uniqueIndex,
   index,
 } from "drizzle-orm/pg-core";
+import type { FactorStock } from "../lib/factors";
+import type { StoredText } from "../lib/notice-text";
 
 // Le date di borsa sono salvate come testo "YYYY-MM-DD" (giorno di borsa USA).
 
@@ -67,6 +69,8 @@ export const seasons = pgTable("seasons", {
   parachuteMaxPct: doublePrecision("parachute_max_pct").notNull().default(5),
   // benchmark di confronto scelti dal Master (id della libreria `benchmarks`): congelati all'acquisto della 1ª sessione
   benchmarkIds: jsonb("benchmark_ids").$type<number[]>().notNull().default([]),
+  // «Factor Team»: 10 fattori fuori gara. off | hold (comprati e tenuti fermi) | rebalance (riportati alla loro regola a ogni scadenza)
+  factorTeam: varchar("factor_team", { length: 10 }).$type<"off" | "hold" | "rebalance">().notNull().default("off"),
   // capitalizzazione minima (in dollari) delle azioni che i giocatori possono scegliere; 0 = nessun limite
   minMarketCap: doublePrecision("min_market_cap").notNull().default(0),
   // Scatti (carte Colpo di K. e Robin Hood): rialzo di un giorno oltre spikeSigma deviazioni standard (3 mesi) E oltre spikeMinPct %
@@ -608,12 +612,63 @@ export const seasonBenchmarks = pgTable(
     avatar: text("avatar").notNull(),
     kind: varchar("kind", { length: 8 }).notNull(),
     source: text("source").notNull(), // es. "13F di Berkshire Hathaway al 30/06/2026"
+    factorKey: varchar("factor_key", { length: 12 }), // solo Factor Team: value, growth…
     entryDate: varchar("entry_date", { length: 10 }).notNull(), // chiusura d'acquisto (1ª sessione)
     startValue: doublePrecision("start_value").notNull(),
     items: jsonb("items").$type<{ symbol: string; weight: number; entryPrice: number | null; shares: number | null; entryFx?: number | null }[]>().notNull(),
   },
-  (t) => [uniqueIndex("season_benchmarks_season_benchmark_idx").on(t.seasonId, t.benchmarkId)],
+  (t) => [
+    uniqueIndex("season_benchmarks_season_benchmark_idx").on(t.seasonId, t.benchmarkId),
+    uniqueIndex("season_benchmarks_season_factor_idx").on(t.seasonId, t.factorKey),
+  ],
 );
+
+// Tappe dei benchmark: una per sessione, ognuna riparte dal valore finale della precedente. Così uno split non falsa più i valori
+// e il Factor Team può ribilanciare. I benchmark congelati prima della 3.4 non hanno tappe: per loro vale l'unico acquisto della 1ª sessione
+export const seasonBenchmarkLegs = pgTable(
+  "season_benchmark_legs",
+  {
+    id: serial("id").primaryKey(),
+    seasonBenchmarkId: integer("season_benchmark_id")
+      .notNull()
+      .references(() => seasonBenchmarks.id, { onDelete: "cascade" }),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => sessions.id, { onDelete: "cascade" }),
+    entryDate: varchar("entry_date", { length: 10 }).notNull(), // chiusura d'acquisto della sessione
+    startValue: doublePrecision("start_value").notNull(),
+    // drift = titoli e pesi del momento (buy & hold) · plan = composizione preparata · reset = stessi titoli con i pesi riportati a posto
+    origin: varchar("origin", { length: 8 }).$type<"drift" | "plan" | "reset">().notNull(),
+    items: jsonb("items").$type<{ symbol: string; weight: number; entryPrice: number | null; shares: number | null; entryFx?: number | null }[]>().notNull(),
+    moves: jsonb("moves").$type<FactorMoves>(), // chi entra, chi esce e perché (solo Factor Team)
+  },
+  (t) => [uniqueIndex("season_benchmark_legs_idx").on(t.seasonBenchmarkId, t.sessionId)],
+);
+
+export type FactorMoves = { sells: { symbol: string; reason: StoredText }[]; buys: { symbol: string; reason: StoredText }[] };
+
+// Composizioni del Factor Team preparate prima della scadenza di una sessione (le vede solo il Master, che non gioca)
+export const factorLineups = pgTable(
+  "factor_lineups",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => sessions.id, { onDelete: "cascade" }),
+    factorKey: varchar("factor_key", { length: 12 }).notNull(),
+    items: jsonb("items").$type<{ symbol: string; weight: number }[]>().notNull(),
+    moves: jsonb("moves").$type<FactorMoves>().notNull(),
+    preparedAt: timestamp("prepared_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("factor_lineups_idx").on(t.sessionId, t.factorKey)],
+);
+
+// Ultimi dati scaricati di ogni azienda per il Factor Team
+export const factorStocks = pgTable("factor_stocks", {
+  symbol: varchar("symbol", { length: 24 }).primaryKey(),
+  data: jsonb("data").$type<FactorStock>().notNull(),
+  fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 // Valori giornalieri dei benchmark (provisional = foto dei prezzi durante la giornata)
 export const benchmarkSnapshots = pgTable(

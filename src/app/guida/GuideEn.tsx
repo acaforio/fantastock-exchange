@@ -1,5 +1,7 @@
 // LA GUIDA GENERALE IN INGLESE: stessi capitoli, stessi mattoni grafici e stessi valori di esempio della versione italiana (page.tsx).
 // Quando cambia una regola, si aggiornano tutte e due.
+import { FactorProfileCards } from "@/components/guide/FactorProfiles";
+import { OpenOnHash } from "@/components/guide/OpenOnHash";
 import Link from "@/components/Link";
 import { LIVE_FROM } from "@/lib/schedule";
 import { CARD_TYPES, MAX_PLAYED_PER_SESSION } from "@/lib/cards-catalog";
@@ -327,6 +329,7 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
               ["Cards", `which of the ${CARD_TYPES.length} to switch on, with the values for Parachute, spikes and options`],
               ["Special rules", "No-Edge Pricing, Interest-bearing cash, Currency effect (base currency), Minimum market cap"],
               ["Benchmarks", "the comparison portfolios (indices, ETFs, great investors)"],
+              ["Factor Team", "ten portfolios outside the competition, one per strategy: off, Buy & hold or Rebalance"],
               ["Mode", "classic season or Take Profit Arena (in clans, chapter 10)"],
               ["Test season", "to try out the game: it stays in the Hall of Fame with the «test» label"],
             ] as const
@@ -475,6 +478,23 @@ export function GuideChaptersEn({ p, loggedIn, schedule }: Props) {
           the charts they&apos;re dashed ivory lines, hidden at first («Benchmark» button). They&apos;re <b>out of the race</b>: no prizes, no cards, they take
           no places from anyone. They&apos;re bought with round 1 and stay put until the end of the season.
         </p>
+
+        <div id="factor-team" className="scroll-mt-28 space-y-4">
+          <Sub>🧭 The Factor Team: ten strategies, ten characters</Sub>
+          <p>
+            Whoever organizes the season can switch on the <b>Factor Team</b>: ten portfolios outside the competition, one per strategy, with the same number of
+            stocks as the players. They pick their own stocks with a fixed rule. In <b>Buy &amp; hold</b> mode they buy with round 1 and stay put; in{" "}
+            <b>Rebalance</b> mode they sell and buy again at every deadline, at the same closing prices as the players. They decide the night before, so they know
+            nothing more than you do.
+          </p>
+          <p>
+            In the standings they appear with the «Factor Team» button. Their portfolios are visible after each round is bought, with who comes in, who goes out
+            and why. If market data is missing at the start, the factor joins at the following deadline with the starting capital, and a note says so. Tap a name
+            to meet them.
+          </p>
+          <OpenOnHash />
+          <FactorProfileCards locale="en" />
+        </div>
 
         <Sub>
           <FundIcon size={22} /> The Season Fund: all of us together

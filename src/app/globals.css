@@ -171,6 +171,11 @@ body {
     font-family: var(--font-mono);
   }
 
+  /* righe del Factor Team: compaiono con il pulsante sopra la classifica */
+  .factors-hidden tr[data-factor-row] {
+    display: none !important;
+  }
+
   @media (max-width: 767px) {
     .table-cards thead {
       display: none;

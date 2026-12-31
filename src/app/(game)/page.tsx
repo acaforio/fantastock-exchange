@@ -62,6 +62,9 @@ export default async function DashboardPage() {
     season ? getSeasonBenchmarkNames(season) : [],
     season && ctx.focus ? getBenchmarkSessionRows(season, ctx.focus, upTo, { live: true }) : [],
   ]);
+  const libraryRows = benchRows.filter((b) => !b.factorKey);
+  // Factor Team: una riga sola (quanti ne batti e chi va meglio)
+  const factorRows = benchRows.filter((b) => b.factorKey && b.date).sort((a, b) => b.cumReturn - a.cumReturn);
   const { live, perf } = mine;
   // Take Profit Arena: al posto del podio dei singoli, la gara dei Fondi dei Clan
   const arena = season?.mode === "arena" ? await getArenaStandings(season, sessions, upTo, await getLiveInfo(season.id)) : null;
@@ -254,13 +257,13 @@ export default async function DashboardPage() {
                 </span>
               </div>
             )}
-            {benchRows.some((b) => b.date) && (
+            {libraryRows.some((b) => b.date) && (
               <div className="m-4 border border-dashed border-ivory/40 bg-bg p-4" aria-label={t("vsBenchmarksAria")}>
                 <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ivory/80">
                   {myRow ? t("vsBenchmarks", { number: ctx.focus.number }) : t("benchmarksOnly", { number: ctx.focus.number })}
                 </div>
                 <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-                  {benchRows.map((b) => {
+                  {libraryRows.map((b) => {
                     const gap = myRow ? myRow.cumReturn - b.cumReturn : null;
                     return (
                       <li key={b.id} className="flex items-center gap-3">
@@ -279,6 +282,23 @@ export default async function DashboardPage() {
                   })}
                 </ul>
               </div>
+            )}
+            {factorRows.length > 0 && (
+              <p className="m-4 border border-dashed border-ivory/40 bg-bg p-4 text-ink/90" aria-label="Factor Team">
+                {myRow && (
+                  <Link href="/classifiche" className="mr-2 font-semibold text-ivory hover:underline">
+                    {t("factorsBeaten", { beaten: factorRows.filter((b) => myRow.cumReturn > b.cumReturn).length, count: factorRows.length })}
+                  </Link>
+                )}
+                {t.rich("factorsBest", {
+                  name: () => (
+                    <Link href={`/benchmark/${factorRows[0].id}`} className="font-semibold text-cyan hover:underline">
+                      {factorRows[0].name}
+                    </Link>
+                  ),
+                  pct: () => <span className={`num whitespace-nowrap ${tone(factorRows[0].cumReturn)}`}>{arrow(factorRows[0].cumReturn)} {fmtPct(factorRows[0].cumReturn)}</span>,
+                })}
+              </p>
             )}
           </Panel>
         )}
@@ -430,6 +450,7 @@ export default async function DashboardPage() {
               spikeSigma={season.spikeSigma}
               spikeMinPct={season.spikeMinPct}
               benchmarks={benchmarkNames}
+              factorTeam={season.factorTeam}
               minMarketCap={season.minMarketCap}
               options={season}
               fairTiming={season.fairTiming}

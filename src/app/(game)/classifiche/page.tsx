@@ -18,11 +18,14 @@ import { ReturnLegend } from "@/components/ReturnLegend";
 import { ProvisionalBadge } from "@/components/ProvisionalBadge";
 import { getLiveInfo } from "@/lib/live";
 import { ArenaRankings } from "./ArenaRankings";
-import { getBenchmarkSeasonRows, getBenchmarkSeries, getBenchmarkSessionRows } from "@/lib/benchmark-standings";
+import { getBenchmarkSeasonRows, getBenchmarkSeries, getBenchmarkSessionRows, getFactorIssues } from "@/lib/benchmark-standings";
 import { BenchmarkName, BenchmarkTag, mergeBenchmarks } from "@/components/LeaderboardTable";
 import { FundIcon, FundPanel } from "@/components/FundPanel";
 import { fundCurrentFromRows, fundHref, fundName, fundSessionFromSeries, getFundComposition, getFundSeason } from "@/lib/fund";
 import { fundBeats } from "@/lib/fund-math";
+import { FactorIssuesNote } from "@/components/FactorIssuesNote";
+import { FactorTeamToggle } from "@/components/FactorTeamToggle";
+import { I18nProvider } from "@/i18n/provider";
 
 const VIEWS = [
   { id: "sessione", label: "viewSession" },
@@ -40,7 +43,9 @@ export default async function RankingsPage(props: PageProps<"/classifiche">) {
   return (
     <div className="space-y-6">
       <SeasonTabs user={user} path="/classifiche" />
-      <RankingsBody props={props} user={user} />
+      <I18nProvider namespaces={["factorTeam"]}>
+        <RankingsBody props={props} user={user} />
+      </I18nProvider>
     </div>
   );
 }
@@ -178,11 +183,12 @@ async function RankingsBody({ props, user }: { props: PageProps<"/classifiche">;
     if (!chosen || rows.length === 0) {
       return <Empty text={t("emptySession")} />;
     }
-    const [{ portfolios, snaps, liveDate }, benchRows, benchSeries, fundTop] = await Promise.all([
+    const [{ portfolios, snaps, liveDate }, benchRows, benchSeries, fundTop, issues] = await Promise.all([
       getSessionSeries(chosen, upTo, liveInfo),
       getBenchmarkSessionRows(season!, chosen, upTo, opts),
       getBenchmarkSeries(season!, upTo, { session: chosen, live: opts.live }),
       archive || sessionStarted(chosen, ctx.today) ? getFundComposition(chosen.id, season!.initialCapital) : [],
+      getFactorIssues(season!, sessions),
     ]);
     // Fondo della stagione in questa sessione: somma dei portafogli in gara, senza carte (dagli stessi valori giornalieri)
     const fund = fundSessionFromSeries(portfolios, snaps, season!.initialCapital, liveDate);
@@ -220,7 +226,10 @@ async function RankingsBody({ props, user }: { props: PageProps<"/classifiche">;
           )}
           </div>
         </section>
-        <LeaderboardTable rows={rows} meId={user.id} closed={closed} benchmarks={benchRows.filter((b) => b.date)} currency={currency} />
+        <FactorIssuesNote issues={issues} seasonId={season!.id} capital={fmtMoney(season!.initialCapital)} />
+        <FactorTeamToggle count={benchRows.filter((b) => b.date && b.factorKey).length}>
+          <LeaderboardTable rows={rows} meId={user.id} closed={closed} benchmarks={benchRows.filter((b) => b.date)} currency={currency} />
+        </FactorTeamToggle>
         {fundLast && (
           <FundPanel
             currency={currency}
@@ -271,12 +280,13 @@ async function RankingsBody({ props, user }: { props: PageProps<"/classifiche">;
     const lastPlayed = playable.filter((s) => archive || sessionStarted(s, ctx.today)).at(-1) ?? null;
     const fundCurrent = racing ? fundCurrentFromRows(racing, live) : null;
     const provisional = !!liveInfo && standings.some((r) => r.provisional);
-    const [series, benchRows, benchSeries, fundSeason, fundTop] = await Promise.all([
+    const [series, benchRows, benchSeries, fundSeason, fundTop, issues] = await Promise.all([
       kind === "performance" ? getSeasonSeries(season!, sessions, upTo, liveInfo) : null,
       kind === "performance" ? getBenchmarkSeasonRows(season!, seasonUpTo, { live: !archive }) : [],
       kind === "performance" ? getBenchmarkSeries(season!, seasonUpTo, { live: !archive }) : [],
       kind === "performance" ? getFundSeason(season!, sessions, fundCurrent) : null,
       kind === "performance" && lastPlayed ? getFundComposition(lastPlayed.id, season!.initialCapital) : [],
+      kind === "performance" ? getFactorIssues(season!, sessions) : [],
     ]);
     return (
       <>
@@ -318,6 +328,12 @@ async function RankingsBody({ props, user }: { props: PageProps<"/classifiche">;
             </span>
           </div>
         )}
+        {issues.length > 0 && (
+          <div className="mb-4">
+            <FactorIssuesNote issues={issues} seasonId={season!.id} capital={fmtMoney(season!.initialCapital)} />
+          </div>
+        )}
+        <FactorTeamToggle count={benchRows.filter((b) => b.date && b.factorKey).length}>
         <div className="border border-line md:overflow-x-auto">
           <table className="data-table table-cards md:min-w-[760px]">
             <thead>
@@ -347,7 +363,7 @@ async function RankingsBody({ props, user }: { props: PageProps<"/classifiche">;
                 if (entry.kind === "benchmark") {
                   const b = entry.b;
                   return (
-                    <tr key={`b-${b.id}`} className="bg-ivory/[0.03] outline-1 -outline-offset-1 outline-dashed outline-ivory/25" aria-label={t("benchAria", { name: b.name })}>
+                    <tr key={`b-${b.id}`} data-factor-row={b.factorKey ?? undefined} className="bg-ivory/[0.03] outline-1 -outline-offset-1 outline-dashed outline-ivory/25" aria-label={t("benchAria", { name: b.name })}>
                       <td className="text-center font-mono text-muted">·</td>
                       <td data-wide>
                         <BenchmarkName b={b} />
@@ -401,6 +417,7 @@ async function RankingsBody({ props, user }: { props: PageProps<"/classifiche">;
             </tbody>
           </table>
         </div>
+        </FactorTeamToggle>
         {kind === "reward" && (
           <p className="mt-3 text-sm text-muted">
             <FundIcon />{" "}

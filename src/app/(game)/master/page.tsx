@@ -10,6 +10,8 @@ import { SeasonWizard } from "./SeasonWizard";
 import { SeasonArchive } from "./SeasonArchive";
 import { listSeasons } from "@/lib/archive";
 import { requireMaster } from "@/lib/auth";
+import { getLocale } from "@/i18n/server";
+import { FactorShortList } from "@/components/guide/FactorProfiles";
 import { getBenchmarkLibrary } from "@/lib/benchmark-library";
 import type { WizardBenchmark } from "./SeasonWizard";
 import { SeasonRowList, seasonRow } from "./season-row";
@@ -54,7 +56,7 @@ export default async function MasterSeasonPage(props: PageProps<"/master">) {
   // il modulo (nel browser) mostra nomi e destinatari delle carte: gli serve l'area «cardInfo» del dizionario
   const wizard = (
     <I18nProvider namespaces={["cardInfo", "wizard", "benchmarkKind", "holidays", "seasonPlan", "masterSeason"]}>
-      <SeasonWizard today={today} extra={extra} suggestedStart={suggestedStart} simulatedNow={simulated} benchmarks={benchmarks} />
+      <SeasonWizard today={today} extra={extra} suggestedStart={suggestedStart} simulatedNow={simulated} benchmarks={benchmarks} factorList={<FactorShortList locale={await getLocale()} newTab />} />
     </I18nProvider>
   );
 

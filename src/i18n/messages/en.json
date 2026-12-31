@@ -210,7 +210,9 @@
     "leadingPlayers": "👤 Leading the players",
     "youRankOf": "· You: <b>{rank}</b> of {total} ({pct})",
     "playersAria": "Player standings",
-    "playersLink": "Player standings →"
+    "playersLink": "Player standings →",
+    "factorsBeaten": "Factor Team: you beat {beaten} of {count} factors.",
+    "factorsBest": "Best of the Factor Team this round: <name></name> <pct></pct>"
   },
   "seasons": {
     "status": {
@@ -399,7 +401,9 @@
     "noCards": "No cards: this season is played \"clean\".",
     "timingFair": "A card starts from the first close of the stock's exchange after it's played and is valid from the next trading day to the end of the round",
     "timingNormal": "A card played today is valid from the next trading day to the end of the round",
-    "maxPlayed": "; at most {max} cards played per round."
+    "maxPlayed": "; at most {max} cards played per round.",
+    "factorsHold": "🧭 <b>Factor Team</b>: <link>ten strategies</link> outside the competition, bought with round 1 and held until the end.",
+    "factorsRebalance": "🧭 <b>Factor Team</b>: <link>ten strategies</link> outside the competition that sell and buy again at every deadline by their own rule."
   },
   "portfolioRules": {
     "lockedRemove": "{symbol} is locked by Lucky Shot: you can't remove it (minimum weight {min, number, ::.##}%)",
@@ -641,7 +645,10 @@
     "none": "None",
     "fundShort": "Fund",
     "roundShort": "R{n}",
-    "purchase": "purchase"
+    "purchase": "purchase",
+    "factorsShow": "Show the Factor Team in the chart",
+    "factorsHide": "Hide the Factor Team from the chart",
+    "factorOpen": "{name}: profile and portfolio →"
   },
   "rebalanceLog": {
     "title": "Rebalancing log",
@@ -1168,7 +1175,10 @@
     "colValue": "Value",
     "colReturn": "Return",
     "running": "under way",
-    "back": "← Standings"
+    "back": "← Standings",
+    "roundsAria": "Portfolio rounds",
+    "compTextRound": "Round {n} portfolio: weights and prices at the close of {date}, change since that day.",
+    "splitNote": "One of the stocks later split its shares: the end-of-round prices can no longer be compared."
   },
   "cardInfo": {
     "kind": {
@@ -2171,7 +2181,19 @@
     "unused": "The length isn't a multiple of the round: the last {n} days won't be played. Try {a} or {b} days.",
     "firstPortfolio": "The round 1 portfolio can be chosen right away until the market close on {date} ({time} Italy time). Purchases happen at that day's closing price.",
     "fairNote": "⚖️ With «No-Edge Pricing» rebalancing for the rounds after the 1st opens on the evening before their first day, at the Wall Street close ({time} Italy time). On deadline day each exchange's stocks can only be changed until it closes: in winter Sydney at 6:00, Tokyo at 7:30, Hong Kong at 9:00, Europe at 17:30 (in summer the Asian exchanges close later in Italy time).{oneDay}",
-    "fairOneDay": " With just 1 rebalancing day, for Asian and Australian stocks in practice only the evening before and the night are left."
+    "fairOneDay": " With just 1 rebalancing day, for Asian and Australian stocks in practice only the evening before and the night are left.",
+    "factorsText": "Ten portfolios outside the competition, one per strategy, with the same number of stocks as the players. They pick their own stocks. You can change this until the 1st portfolio deadline.",
+    "factorMode": {
+      "off": "Off",
+      "hold": "Buy & hold",
+      "rebalance": "Rebalance"
+    },
+    "factorModeText": {
+      "off": "No factors in this season.",
+      "hold": "Bought with round 1 and held.",
+      "rebalance": "At every deadline they sell and buy again, with the same maximum changes as the players."
+    },
+    "factorsWho": "Meet the ten factors"
   },
   "seasonSummary": {
     "phase": {
@@ -2220,7 +2242,17 @@
     "calendar": "Round calendar",
     "danger": "Danger zone",
     "dangerText": "Deleting the season erases rounds, portfolios and standings. The players stay registered. To change the settings before the 1st portfolio deadline use «Edit the settings» above.",
-    "onlyMaster": "The season has started: now only the Master can delete it."
+    "onlyMaster": "The season has started: now only the Master can delete it.",
+    "factorMode": {
+      "off": "off",
+      "hold": "Buy & hold",
+      "rebalance": "Rebalance"
+    },
+    "factorsReady": "Portfolios ready for round {n}: {count} of {count}, prepared {at}.",
+    "factorsSoonFirst": "The round {n} portfolios prepare themselves within about a quarter of an hour.",
+    "factorsSoon": "The round {n} portfolios prepare themselves starting from {from}.",
+    "factorsLateFirst": "Warning: {ready} of {total} portfolios are ready for round {n}. The site keeps retrying on its own. You can also try by {until}, in Benchmarks, with «Refresh portfolios». Any factor that is not ready joins at the following deadline.",
+    "factorsLate": "Warning: {ready} of {total} portfolios are ready for round {n}. The site keeps retrying on its own until {until}. Any factor that is not ready keeps the stocks it already has or, if it is not in the race yet, waits for the following deadline."
   },
   "seasonRow": {
     "noquorum": "didn't start: quorum not reached",
@@ -2236,7 +2268,8 @@
     "cantStart": "can't start",
     "listAria": "Open seasons",
     "listTitle": "Open seasons · {n}",
-    "testTag": "test"
+    "testTag": "test",
+    "factorsMissing": "Factor Team not ready"
   },
   "masterSeason": {
     "controlRoom": "Control room",
@@ -2851,6 +2884,14 @@
     "leaderAfterDelete": {
       "title": "You're now the Leader of the clan «{clan}»",
       "body": "The Master deleted {nick}'s account: the Leader role passed to you, the longest-standing member of the clan."
+    },
+    "factorsMissingFirst": {
+      "title": "«{season}»: the Factor Team is not ready yet",
+      "body": "After three attempts {missing, plural, one {# portfolio out of ten is} other {# portfolios out of ten are}} missing, because Yahoo is not providing the data. The site keeps retrying on its own. You can also try with «Refresh portfolios». Any factor that is not ready by the deadline ({date}) joins at the following one."
+    },
+    "factorsMissing": {
+      "title": "«{season}»: the Factor Team is not ready for round {n}",
+      "body": "After three attempts {missing, plural, one {# portfolio is} other {# portfolios are}} missing, because Yahoo is not providing the data. The site keeps retrying on its own during the night. If that is not enough, the factors already in the race keep their stocks and the others wait for the following deadline."
     }
   },
   "news": {
@@ -3063,5 +3104,83 @@
     "error": "Snapshot error: {msg}",
     "timeMachine": "With the time machine on, live snapshots make no sense (live prices are today's)",
     "engine": "Engine: {msg}"
+  },
+  "masterFactors": {
+    "intro": "Ten portfolios outside the competition, one per strategy. They prepare themselves the night before every deadline. This button downloads the latest data and shows what they would pick right now.",
+    "target": "For which season",
+    "tryOut": "Free trial",
+    "numStocks": "Number of stocks",
+    "refresh": "Refresh portfolios",
+    "working": "Refreshing…",
+    "wait": "Downloading data for more than 350 companies: this can take a minute.",
+    "noSeason": "The Factor Team is not active in this season.",
+    "badNumber": "Enter a number of stocks from 1 to 30.",
+    "nothingToPrepare": "There are no more portfolios to prepare in this season: they have been bought and stay put, or there are no more rounds.",
+    "yahooDown": "Yahoo is not responding and there is no recent saved data. Try again in a few minutes.",
+    "noteSaved": "Portfolios refreshed and saved. They will still be rebuilt the night before the deadline with the data available then.",
+    "noteStarted": "Preview only: the season has started or the deadline is too close. The portfolios in the race do not change.",
+    "noteTry": "Preview only, with a minimum market cap of $1 billion. No season changes.",
+    "coverage": "Fresh data for {pct}% of the companies.",
+    "exits": "Out: {symbol}, {reason}"
+  },
+  "factorReasons": {
+    "cashNegative": "no longer generates cash",
+    "discountGone": "the discount is gone",
+    "growthSlow": "sales growth is slowing ({pct} in a year)",
+    "pegHigh": "the price is outrunning earnings (PEG {peg})",
+    "earningsDown": "earnings have stopped growing",
+    "roeDown": "earns less on its capital",
+    "debtUp": "debt has risen too far",
+    "marginDown": "margins have narrowed",
+    "dividendCut": "the dividend has shrunk",
+    "payoutHigh": "pays out too much: {pct}% of earnings",
+    "trendBroken": "lost strength in the last month ({pct})",
+    "strengthLost": "no longer among the strongest stocks",
+    "recovered": "has recovered: close to its high of the year",
+    "liquidityLow": "liquidity is running thin",
+    "assetGapClosed": "the price is more than twice book value",
+    "tooExpensive": "too expensive: {pe} times expected earnings",
+    "modelOut": "has slipped down the model''s table",
+    "buyValue": "costs {pe} times earnings, cash generation worth {pct}% of market value",
+    "buyGrowth": "sales {pct} in a year",
+    "buyGarp": "growth at a reasonable price (PEG {peg})",
+    "buyQuality": "return on equity {pct}%",
+    "buyDividend": "dividend yield {pct}%, covered by cash",
+    "buyMomentum": "{pct} in twelve months, excluding the last",
+    "buyTurnaround": "{pct} from its high of the year, with cash to recover",
+    "buySpecial": "priced at {pb} times book value",
+    "buyQuant": "among the best in the four-grade model",
+    "buyMegatrend": "theme: {theme}",
+    "buyNearest": "the closest to the rule among those left",
+    "theme": {
+      "ai": "artificial intelligence",
+      "energy": "energy",
+      "automation": "automation",
+      "longevity": "longevity"
+    }
+  },
+  "factorTeam": {
+    "issuesAria": "Factors not ready at the start",
+    "issue": {
+      "waiting": "<names></names>: {count, plural, one {its portfolio was not ready} other {their portfolios were not ready}} at the start because market data was missing. For now {count, plural, one {it is not in the race and does not appear} other {they are not in the race and do not appear}} in the standings. {count, plural, one {It joins} other {They join}} at the next deadline, {date} (round {session}), with the starting capital of {capital}, if the data is back by then. Nothing changes for the players or the other factors.",
+      "out": "<names></names>: {count, plural, one {its portfolio was never ready} other {their portfolios were never ready}} because market data was missing. There are no more rounds to join: {count, plural, one {it stays} other {they stay}} out of this season. Nothing changes for the players or the other factors.",
+      "late": "<names></names>: in the race since round {session} ({date}) with the starting capital of {capital}, because market data was missing at the start. The season return counts from that day, so it can''t be compared with those racing from the beginning. From round {session} on, the round-by-round comparison is fair."
+    },
+    "showRows": "Factor Team: show {count, plural, one {# factor} other {# factors}}",
+    "hideRows": "Factor Team: hide",
+    "profile": "Profile",
+    "noPortfolio": "It has no portfolio in this season yet.",
+    "beforeStart": "The portfolio will be visible after round 1 is bought, at the close of {date}.",
+    "back": "← Standings",
+    "introRebalance": "A portfolio outside the competition that follows a single strategy. At every deadline it sells everything and buys again by its own rule, at the same closing prices as the players. It wins no prizes or cards and takes nobody''s place.",
+    "introHold": "A portfolio outside the competition that follows a single strategy. Bought at the same closing prices as the players and held until the end of the season. It wins no prizes or cards and takes nobody''s place.",
+    "sinceEntry": "Since it joined the race",
+    "log": "Who comes in, who goes out and why",
+    "logRound": "Round {n}",
+    "logReset": "Market data was not available: it kept the same stocks and reset the weights to those of the last purchase.",
+    "logHold": "No changes: the portfolio stays put.",
+    "logSame": "Same stocks, with the weights put back in place.",
+    "enters": "In",
+    "exits": "Out"
   }
 }

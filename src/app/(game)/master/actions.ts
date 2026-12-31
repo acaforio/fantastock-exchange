@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { randomInt } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isFactorMode, type FactorMode } from "@/lib/factor-catalog";
 import { and, asc, count, eq, inArray, ne } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { requireMaster, requireSeasonCreator, type CurrentUser } from "@/lib/auth";
@@ -40,6 +41,7 @@ function readSeasonForm(formData: FormData): SeasonParamsInput & {
   isTest: boolean;
   fairTiming: boolean;
   benchmarkIds: number[];
+  factorTeam: FactorMode;
   minMarketCap: number;
   arena: boolean;
   arenaQuorumPct: number;
@@ -53,6 +55,7 @@ function readSeasonForm(formData: FormData): SeasonParamsInput & {
   const num = (k: string) => toNum(formData.get(k));
   // Take Profit Arena: solo performance (niente premi, Toro del giorno e carte, qualunque cosa arrivi dal modulo)
   const arena = formData.get("mode") === "arena";
+  const factorTeam = formData.get("factorTeam");
   return {
     arena,
     arenaQuorumPct: arena ? num("arenaQuorumPct") : 40,
@@ -62,6 +65,8 @@ function readSeasonForm(formData: FormData): SeasonParamsInput & {
     fairTiming: formData.get("fairTiming") === "on",
     minMarketCap: num("minMarketCapM") * 1e6,
     benchmarkIds: [...new Set(formData.getAll("benchmarks").map(Number).filter((n) => Number.isInteger(n) && n > 0))],
+    // l'Arena non mostra benchmark
+    factorTeam: !arena && isFactorMode(factorTeam) ? factorTeam : "off",
     startDate: String(formData.get("startDate") ?? ""),
     seasonDays: num("seasonDays"),
     sessionDays: num("sessionDays"),
@@ -142,6 +147,7 @@ function seasonColumns(p: SeasonForm, plan: SeasonPlan, benchmarkIds: number[]) 
     initialCapital: p.initialCapital,
     missingPenaltyPct: p.missingPenaltyPct,
     benchmarkIds,
+    factorTeam: p.factorTeam,
     minMarketCap: p.minMarketCap,
     mode: p.arena ? "arena" : "classic",
     arenaQuorumPct: p.arenaQuorumPct,
@@ -278,6 +284,8 @@ export async function updateSeason(_prev: FormState, formData: FormData): Promis
       // anche le versioni registrate: il motore («Prezzi senza vantaggio») non deve ripescarle
       await tx.delete(schema.portfolioVersions).where(and(eq(schema.portfolioVersions.sessionId, first.id), eq(schema.portfolioVersions.userId, d.userId)));
     }
+    // composizioni del Factor Team da rifare con le regole nuove (alla prossima bussata della sveglia)
+    await tx.delete(schema.factorLineups).where(inArray(schema.factorLineups.sessionId, sessions.map((s) => s.id)));
     // promemoria della scadenza di nuovo possibili (le date possono essere cambiate)
     await tx.delete(schema.appSettings).where(inArray(schema.appSettings.key, sessions.map((s) => `reminder:${s.id}`)));
     await tx.insert(schema.events).values(

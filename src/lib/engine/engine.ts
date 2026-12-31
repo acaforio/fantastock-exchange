@@ -220,7 +220,7 @@ async function runSeason(db: DB, season: Season, opts: EngineOptions, report: En
   const involvedIds = involved.map((s) => s.id);
   const prevIds = sessions.filter((s) => involved.some((x) => x.number === s.number + 1)).map((s) => s.id);
   // (+ i titoli dei benchmark della stagione: fuori gara, scaricati insieme a quelli dei giocatori)
-  const benchSyms = await benchmarkStep(report, log, "titoli", () => benchmarkSymbols(db, season));
+  const benchSyms = await benchmarkStep(report, log, "titoli", () => benchmarkSymbols(db, season, { withPrevious: true }));
   const symbols = [...new Set([...(await symbolsOf(db, [...new Set([...involvedIds, ...prevIds])])), ...(benchSyms ?? [])])].sort();
   const earliestEntry = involved.reduce((m, s) => (s.entryDate < m ? s.entryDate : m), rangeEnd);
   // con le carte degli scatti o delle opzioni serve anche lo storico dei 3 mesi prima (deviazione standard dei rendimenti)
@@ -281,8 +281,8 @@ async function runSeason(db: DB, season: Season, opts: EngineOptions, report: En
       }
       await lockSession(db, season, sessions, locking, day, priceAt);
       locking.status = "active";
-      // benchmark scelti dal Master: comprati una sola volta con la 1ª sessione, poi fermi fino a fine stagione
-      if (locking.number === 1) await benchmarkStep(report, log, "acquisto", () => lockBenchmarks(db, season, locking, day, priceAt));
+      // benchmark: comprati con la 1ª sessione e poi una tappa per sessione (il Factor Team può anche ribilanciare)
+      await benchmarkStep(report, log, "acquisto", () => lockBenchmarks(db, season, sessions, locking, day, priceAt, extra));
       // opzioni (Airbag e Autostop) dopo l'acquisto: un errore si registra ma non ferma il motore (la sessione è già comprata)
       try {
         await awardOptionCards(db, season, sessions, locking, day, priceAt, extra);

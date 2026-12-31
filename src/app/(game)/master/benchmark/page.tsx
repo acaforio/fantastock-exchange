@@ -5,12 +5,14 @@ import { getStockInfos } from "@/lib/stocks";
 import { getFormat, getTranslations } from "@/i18n/server";
 import { BENCHMARK_MAX_STOCKS, MAX_13F_BENCHMARKS } from "@/lib/benchmarks";
 import { BenchmarkManager, type BenchmarkView } from "./BenchmarkManager";
+import { getOpenSeasons } from "@/lib/season";
+import { FactorTeamPanel } from "./FactorTeamPanel";
 import { I18nProvider } from "@/i18n/provider";
 
-const BENCH_NS = ["avatars", "masterBench", "benchActions", "benchmarkKind"] as const;
+const BENCH_NS = ["avatars", "masterBench", "benchActions", "benchmarkKind", "masterFactors"] as const;
 
-// la lettura di un 13F dalla SEC può richiedere qualche secondo
-export const maxDuration = 60;
+// la lettura di un 13F dalla SEC può richiedere qualche secondo, i dati del Factor Team anche un minuto
+export const maxDuration = 180;
 
 export default async function BenchmarkPage() {
   // controllo in ogni pagina: le pagine vengono preparate in parallelo alla cornice (layout)
@@ -18,7 +20,8 @@ export default async function BenchmarkPage() {
   const [t, f] = await Promise.all([getTranslations("masterBench"), getFormat()]);
   const { fmtDateTimeRome } = f;
   const b = (c: React.ReactNode) => <b>{c}</b>;
-  const library = await getBenchmarkLibrary();
+  const [library, open] = await Promise.all([getBenchmarkLibrary(), getOpenSeasons()]);
+  const factorSeasons = open.filter((s) => s.factorTeam !== "off").map((s) => ({ id: s.id, name: s.name }));
   const infos = await getStockInfos([...new Set(library.flatMap((b) => b.items.map((i) => i.symbol)))]);
   const views: BenchmarkView[] = library.map((b) => ({
     id: b.id,
@@ -75,6 +78,7 @@ export default async function BenchmarkPage() {
       </section>
       {/* l'editor sceglie l'icona con il selettore degli avatar: gli serve il catalogo dei personaggi */}
       <I18nProvider namespaces={BENCH_NS}>
+        <FactorTeamPanel seasons={factorSeasons} />
         <BenchmarkManager benchmarks={views} emailReady={!!secContactEmail()} />
       </I18nProvider>
     </div>
