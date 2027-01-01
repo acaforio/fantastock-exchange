@@ -12,6 +12,16 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "3.4.1",
+    date: "2027-01-01",
+    title: "Calendari delle Borse 2027 completi",
+    kind: "fix",
+    items: [
+      "🗓️ Le Borse dell'India e di Shanghai hanno ora tutte le festività del 2027: i loro titoli restano giocabili nelle stagioni con «Prezzi senza vantaggio».",
+      "Aggiunte anche le festività del 2027 che mancavano per Taiwan e Indonesia e le chiusure anticipate di Milano e Singapore. Nessun cambiamento nei risultati già calcolati.",
+    ],
+  },
+  {
     version: "3.4",
     date: "2026-12-31",
     title: "Il Factor Team",

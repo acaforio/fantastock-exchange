@@ -4,6 +4,13 @@
 import type { Release } from "./version";
 
 export const RELEASES_EN: Record<string, Pick<Release, "title" | "items">> = {
+  "3.4.1": {
+    title: "Complete 2027 exchange calendars",
+    items: [
+      "🗓️ The Indian and Shanghai exchanges now have all their 2027 holidays, so their stocks stay playable in seasons with «No-Edge Pricing».",
+      "We also added the missing 2027 holidays for Taiwan and Indonesia and the early closes in Milan and Singapore. Results already calculated do not change.",
+    ],
+  },
   "3.4": {
     title: "The Factor Team",
     items: [
